@@ -1,0 +1,108 @@
+% =====================================================================
+%  Gemeinsame Präambel für Teil 1 und Teil 2
+%  Kompilieren mit LuaLaTeX (siehe README), damit Umlaute in den
+%  SQL-Listings korrekt sind und sich aus dem PDF kopieren lassen.
+% =====================================================================
+
+% ---------- Sprache & Schrift ----------
+\usepackage[ngerman]{babel}
+\usepackage{fontspec}                 % Latin Modern als Standard (LuaLaTeX)
+\usepackage{microtype}
+\usepackage[autostyle]{csquotes}
+
+% ---------- Layout ----------
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{scrlayer-scrpage}
+\pagestyle{scrheadings}
+\clearpairofpagestyles
+\ihead{\Kurs{} – \Modul}
+\ohead{\headmark}
+\cfoot{\pagemark}
+\automark{section}
+\setkomafont{pageheadfoot}{\normalfont\small}
+
+\usepackage{enumitem}
+\setlist{itemsep=2pt, topsep=4pt}
+
+% ---------- Tabellen & Grafiken ----------
+\usepackage{graphicx}
+\graphicspath{{../abbildungen/}}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{xltabular}                % mehrseitige Tabellen (Datenkatalog!)
+\usepackage{array}
+\usepackage[table]{xcolor}
+\usepackage{caption}
+\captionsetup{font=small, labelfont=bf}
+\usepackage{float}
+\usepackage{amssymb}
+
+% ---------- Literatur ----------
+\usepackage[backend=biber, style=authoryear, maxbibnames=99]{biblatex}
+\addbibresource{../shared/literatur.bib}
+
+% ---------- SQL-Listings ----------
+% upquote/fullflexible/keepspaces: damit Copy & Paste aus dem PDF
+% gültiges SQL liefert (gerade Anführungszeichen, keine Extraspaces).
+\usepackage{listings}
+\definecolor{sqlkeyword}{RGB}{0,70,140}
+\definecolor{sqlcomment}{RGB}{100,110,100}
+\definecolor{sqlstring}{RGB}{160,40,40}
+\definecolor{sqlbg}{RGB}{247,247,247}
+\lstdefinestyle{sql}{
+  language=SQL,
+  basicstyle=\ttfamily\small,
+  keywordstyle=\color{sqlkeyword}\bfseries,
+  commentstyle=\color{sqlcomment}\itshape,
+  stringstyle=\color{sqlstring},
+  backgroundcolor=\color{sqlbg},
+  frame=single, rulecolor=\color{black!20},
+  upquote=true,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  breaklines=true,
+  breakatwhitespace=true,
+  postbreak={},
+  prebreak={},
+  numbers=none,              % keine Zeilennummern -> sauberes Copy & Paste
+  tabsize=2,
+  morekeywords={REFERENCES, CONSTRAINT, CHECK, SERIAL, BOOLEAN, TEXT,
+                CASCADE, RESTRICT, IF, EXISTS, ON, DELETE, UPDATE,
+                INTERVAL, COALESCE, EXTRACT, LIMIT, ILIKE, RETURNING},
+}
+\lstset{style=sql}
+
+% ---------- Hyperlinks (zuletzt laden) ----------
+\usepackage{hyperref}
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue!60!black,
+  pdfauthor={\VornameEins{} \NachnameEins, \VornameZwei{} \NachnameZwei},
+  pdftitle={Programmentwurf Datenbanken – \Thema},
+}
+
+% =====================================================================
+%  Eigene Befehle
+% =====================================================================
+
+% Relationenmodell: Primärschlüssel unterstrichen, Fremdschlüssel mit Pfeil
+\newcommand{\pk}[1]{\underline{#1}}
+\newcommand{\fk}[1]{\textit{#1}\,$\uparrow$}
+\newcommand{\pkfk}[1]{\underline{\textit{#1}}\,$\uparrow$}
+
+% Relation hinschreiben:  \relation{Tier}{\pk{tier_id}, name, \fk{gehege_id}}
+\newcommand{\relation}[2]{\noindent\textsc{#1}\,(#2)\par\smallskip}
+
+% Kardinalität (min,max)
+\newcommand{\minmax}[2]{$(#1,#2)$}
+
+% Entitäts- und Attributnamen im Fließtext
+\newcommand{\entity}[1]{\textsf{\textbf{#1}}}
+\newcommand{\attr}[1]{\texttt{#1}}
+
+% Sichtbare TODO-Markierung (vor Abgabe alle entfernen!)
+% (Textfarbe statt Box, damit lange TODOs normal umbrechen)
+\newcommand{\todo}[1]{\textcolor{red!75!black}{\textbf{[TODO: #1]}}}

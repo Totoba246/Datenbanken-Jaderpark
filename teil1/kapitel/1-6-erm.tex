@@ -1,0 +1,29 @@
+\section{Entity-Relationship-Modell}
+\label{sec:erm}
+
+% Aufgabe: Vollständiges ERM unter Berücksichtigung aller Vorgaben,
+% Primärschlüssel festlegen, (MIN,MAX)-Notation verwenden.
+% Diagramm z.B. mit draw.io erstellen, als PDF exportieren und unter
+% abbildungen/erm.pdf ablegen.
+
+\todo{Kurze Erläuterung der Notation (Leserichtung der (min,max)-Angaben)}
+
+\begin{figure}[H]
+  \centering
+  \IfFileExists{../abbildungen/erm.pdf}{%
+    \includegraphics[width=\textwidth]{erm.pdf}%
+  }{%
+    \fbox{\parbox[c][6cm][c]{0.85\textwidth}{\centering ERM-Diagramm fehlt noch\\(abbildungen/erm.pdf)}}%
+  }
+  \caption{Entity-Relationship-Modell des UoD in (min,max)-Notation}
+  \label{fig:erm}
+\end{figure}
+
+\subsection*{Erläuterung der Beziehungen}
+\begin{tabularx}{\textwidth}{@{}l l l X@{}}
+  \toprule
+  \textbf{Beziehung} & \textbf{Entität A} & \textbf{Entität B} & \textbf{Kardinalität und Bedeutung} \\
+  \midrule
+  lebt\_in & \entity{Tier} & \entity{Gehege} & \minmax{1}{1} : \minmax{0}{n} – \todo{} \\
+  \bottomrule
+\end{tabularx}

@@ -1,0 +1,25 @@
+\section{Transformation in das Relationenmodell}
+\label{sec:transformation}
+
+% Aufgabe: ERM -> Relationenmodell. Synthese durchführen und die
+% entstandenen Relationen inkl. Primär- und Fremdschlüssel auflisten
+% (BEIDE kennzeichnen!).
+
+\subsection*{Notation}
+Primärschlüssel sind \pk{unterstrichen}, Fremdschlüssel sind
+\fk{kursiv und mit Pfeil} gekennzeichnet. Ist ein Attribut beides, wird es
+als \pkfk{attribut} dargestellt.
+
+\subsection*{Transformationsregeln}
+\begin{itemize}
+  \item Jeder Entitätstyp wird zu einer eigenen Relation.
+  \item 1:N-Beziehungen: Primärschlüssel der 1-Seite wird Fremdschlüssel auf der N-Seite.
+  \item M:N-Beziehungen: eigene Relation mit beiden Primärschlüsseln als zusammengesetztem Primärschlüssel.
+  \item \todo{ggf. 1:1, Generalisierung, schwache Entitäten}
+\end{itemize}
+
+\subsection*{Entstandene Relationen}
+% Beispiel – durch das echte Modell ersetzen:
+\relation{Themenbereich}{\pk{themenbereich\_id}, name, beschreibung}
+\relation{Gehege}{\pk{gehege\_id}, bezeichnung, flaeche\_m2, \fk{themenbereich\_id}}
+\relation{Tier}{\pk{tier\_id}, name, geschlecht, geburtsdatum, \fk{tierart\_id}, \fk{gehege\_id}}

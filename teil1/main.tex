@@ -1,0 +1,38 @@
+% !TEX program = lualatex
+% =====================================================================
+%  Programmentwurf Datenbanken – Teil 1 (Kapitel 1.1 bis 1.7)
+% =====================================================================
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+\input{../shared/meta}
+\input{../shared/preamble}
+\input{../shared/zusicherung}
+
+% Kapitelnummern als 1.1, 1.2, ... (wie in der Aufgabenstellung)
+\renewcommand{\thesection}{1.\arabic{section}}
+
+\newcommand{\TeilNr}{1}
+\newcommand{\TeilTitel}{Anforderungen und ERM}
+\newcommand{\AutorName}{\VornameEins{} \NachnameEins}
+\newcommand{\AutorZuordnung}{\ZuordnungEins}
+
+\begin{document}
+
+\input{../shared/titelseite}
+
+\tableofcontents
+\clearpage
+
+\input{kapitel/1-1-branche}
+\input{kapitel/1-2-unternehmen}
+\input{kapitel/1-3-uod}
+\input{kapitel/1-4-datenkatalog}
+\input{kapitel/1-5-anfragen}
+\input{kapitel/1-6-erm}
+\input{kapitel/1-7-zusicherung}
+
+\clearpage
+\input{../shared/hilfsmittel}
+\printbibliography[heading=bibintoc, title={Quellenverzeichnis}]
+
+\end{document}

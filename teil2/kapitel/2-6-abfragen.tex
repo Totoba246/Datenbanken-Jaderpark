@@ -1,0 +1,21 @@
+\section{Abfragen}
+\label{sec:abfragen}
+
+% Aufgabe: Top-10-Anfragen aus Teil 1 (Kapitel 1.5) in korrekter SQL-Syntax,
+% per Copy & Paste ausführbar. RDBMS angeben.
+% Jede Abfrage liegt als eigene Datei in sql/03_abfragen/A01.sql ... A10.sql.
+
+Die Abfragen setzen die Anfragen A1 bis A10 aus Kapitel~1.5 von Teil~1 um
+und wurden mit \textbf{\RDBMS} auf den Daten aus Kapitel~\ref{sec:inserts}
+getestet.
+
+% \abfrage{Nr}{Titel}{Beschreibung}
+\newcommand{\abfrage}[3]{%
+  \subsection*{A#1: #2}
+  #3
+  \lstinputlisting{../sql/03_abfragen/A#1.sql}
+}
+
+\abfrage{01}{\todo{Titel}}{\todo{Was liefert die Abfrage?}}
+% \abfrage{02}{...}{...}
+% ... bis A10

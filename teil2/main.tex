@@ -1,0 +1,38 @@
+% !TEX program = lualatex
+% =====================================================================
+%  Programmentwurf Datenbanken – Teil 2 (Kapitel 2.1 bis 2.7)
+% =====================================================================
+\documentclass[11pt, a4paper, parskip=half]{scrartcl}
+
+\input{../shared/meta}
+\input{../shared/preamble}
+\input{../shared/zusicherung}
+
+% Kapitelnummern als 2.1, 2.2, ... (wie in der Aufgabenstellung)
+\renewcommand{\thesection}{2.\arabic{section}}
+
+\newcommand{\TeilNr}{2}
+\newcommand{\TeilTitel}{Relationenmodell und SQL}
+\newcommand{\AutorName}{\VornameZwei{} \NachnameZwei}
+\newcommand{\AutorZuordnung}{\ZuordnungZwei}
+
+\begin{document}
+
+\input{../shared/titelseite}
+
+\tableofcontents
+\clearpage
+
+\input{kapitel/2-1-ueberpruefung}
+\input{kapitel/2-2-transformation}
+\input{kapitel/2-3-normalformen}
+\input{kapitel/2-4-ddl}
+\input{kapitel/2-5-inserts}
+\input{kapitel/2-6-abfragen}
+\input{kapitel/2-7-zusicherung}
+
+\clearpage
+\input{../shared/hilfsmittel}
+\printbibliography[heading=bibintoc, title={Quellenverzeichnis}]
+
+\end{document}

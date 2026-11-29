@@ -1,0 +1,13 @@
+% Zusicherungsblock: \zusicherung{Text}{Ort}
+% Erzeugt Text + Ort/Datum + Unterschriftslinie
+\newcommand{\zusicherung}[2]{%
+  #1
+
+  \vspace{2.5cm}
+  \noindent
+  \begin{tabular}{@{}p{6cm}@{\hspace{2cm}}p{6cm}@{}}
+    \hrulefill & \hrulefill \\
+    #2, \Abgabedatum & \AutorName \\
+    Ort, Datum & Unterschrift \\
+  \end{tabular}
+}

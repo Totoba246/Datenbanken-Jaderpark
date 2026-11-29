@@ -1,0 +1,23 @@
+\section{Datenbeschreibung / Datenkatalog}
+\label{sec:datenkatalog}
+
+% Aufgabe: Alle notwendigen Daten (aus 1.3) mit Bezeichnung, kurzer
+% Beschreibung, Datentyp, Wertemenge etc. – so, dass daraus das Datenmodell
+% und das SQL-DDL ableitbar sind.
+% Tipp: Pro Entitätstyp eine Tabelle; xltabular bricht über Seiten um.
+
+\todo{Kurze Einleitung, Legende: PK = Primärschlüssel, P = Pflichtfeld}
+
+% ---------- Vorlage: eine Tabelle pro Entitätstyp ----------
+\subsection*{\entity{Tier}}
+\begin{xltabular}{\textwidth}{@{}l X l l c c@{}}
+  \toprule
+  \textbf{Attribut} & \textbf{Beschreibung} & \textbf{Datentyp} & \textbf{Wertemenge} & \textbf{PK} & \textbf{P} \\
+  \midrule
+  \endhead
+  \attr{tier\_id}   & Eindeutige Nummer des Tieres & Integer     & $> 0$                 & \checkmark & \checkmark \\
+  \attr{name}       & Rufname                      & Text (50)   & beliebig              &            & \checkmark \\
+  \attr{geschlecht} & Geschlecht des Tieres        & Zeichen (1) & \{m, w, u\}           &            & \checkmark \\
+  \attr{geburtsdatum} & Geburtsdatum (falls bekannt) & Datum     & $\leq$ heute          &            &            \\
+  \bottomrule
+\end{xltabular}

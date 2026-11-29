@@ -1,0 +1,21 @@
+# LaTeX-Buildartefakte
+build/
+*.aux
+*.log
+*.out
+*.toc
+*.bbl
+*.bcf
+*.blg
+*.run.xml
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.xdv
+
+# fertige Abgabe-PDFs (werden per "make abgabe" erzeugt)
+abgabe/
+
+# Editor / OS
+.DS_Store
+*.bak
