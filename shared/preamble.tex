@@ -36,10 +36,15 @@
 \captionsetup{font=small, labelfont=bf}
 \usepackage{float}
 \usepackage{amssymb}
+\usepackage{pgfplots}                 % Diagramme direkt aus Zahlen (z.B. Kap. 1.1)
+\pgfplotsset{compat=1.18}
 
 % ---------- Literatur ----------
 \usepackage[backend=biber, style=authoryear, maxbibnames=99]{biblatex}
 \addbibresource{../shared/literatur.bib}
+\setcounter{biburlnumpenalty}{100}
+\setcounter{biburlucpenalty}{100}
+\setcounter{biburllcpenalty}{100}  % lange URLs im Literaturverzeichnis umbrechen
 
 % ---------- SQL-Listings ----------
 % upquote/fullflexible/keepspaces: damit Copy & Paste aus dem PDF

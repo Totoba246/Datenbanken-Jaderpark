@@ -1,3 +1,8 @@
+% =====================================================================
+% UMFANG: ca. 2 Seiten – ca. 1 Beschreibung, 0,5 GR/IR, 0,5 Entitätstabelle
+%         (Netflix-Beispiel: ca. 1,3 Seiten ohne Tabelle)
+% (Budget Teil 1: ca. 12 Seiten Inhalt, Aufteilung siehe 1-1-branche.tex)
+% =====================================================================
 \section{Universe of Discourse}
 \label{sec:uod}
 
@@ -14,6 +19,39 @@
 
 \subsection{Geschäftsregeln}
 % Nummeriert, damit man sie später (ERM, DDL) referenzieren kann: GR1, GR2 ...
+%
+% NOTIZEN – gesetzl. Vorgaben, je nach gewähltem UoD (Aufgabe nennt
+% ausdrücklich „Gesetze“):
+% Tierverwaltung
+%  - Register Tierbestand, stets aktuell [bnatschg42, Abs. 3 Nr. 5]
+%  - Genehmigung: Höchstzahl je Art [bnatschg42, Abs. 2]
+%  - Programm Vorsorge/Behandlung/Ernährung [bnatschg42, Abs. 3 Nr. 2]
+%  - Anzeige Zu-/Abgang: Art, Zahl, Alter, Geschlecht, Herkunft,
+%    Verbleib, Kennzeichen [bartschv7, § 7 Abs. 2]
+%  - Schafe/Ziegen: 12-stellige Registriernr., Bestand 1.1. bis 15.1.
+%    melden [viehverkv26]
+%  - Zuchtbuch/Tiertausch (EEP) [stober2019]; Datenarten ZIMS [species360zims]
+% Ticketing/Besucher
+%  - Scans mit Datum, Jahreskartenfoto [eftelingds]; DSGVO
+%  - Video max. 72 h [europaparkvideo]
+% Personal
+%  - Beginn/Ende/Dauer Arbeitszeit, binnen 7 Tagen, 2 J. aufbewahren [milog17]
+% Fahrgeschäfte
+%  - Abnahme + mind. jährl. Prüfung, tägl. Kontrolle [tuevnord2016; dpa2022achterbahn]
+%
+% NOTIZEN – betriebl. Vorgaben direkt vom Jaderpark (-> GR/IR, Attribute)
+%  - Saisonkarte personengebunden, Foto im Kassensystem, Ersatz 15 €;
+%    keine Jahreskarte [jaderparkfaq; jaderparkpreise]
+%  - Tageskarte datiert, Umbuchung kostenlos; Flex-Ticket: 1 Besuch,
+%    beliebiger Tag der Saison, nur online, nicht für Events [jaderparkfaq;
+%    jaderparkpreise]
+%  - Tageskarte bis 17 Uhr auf Saisonkarte anrechenbar [jaderparkfaq]
+%  - Fahrgeschäft: Mindestgröße (90–140 cm) + Mindestalter
+%    [jaderparkattraktionen]
+%  - Kassenschluss 1 h vor Parkschluss; Fahrgeschäfte ab 10 Uhr,
+%    rotierende Mittagspause 12–14:30 [jaderparkoeffnung]
+%  - Personal: mind. 18 J., 40 h/Woche [jaderparkjobs]
+%  - Fütterungszeiten je Tierart fix [jaderparkfaq]
 \begin{enumerate}[label=\textbf{GR\arabic*}]
   \item \todo{z.B. Jedes Tier lebt zu jedem Zeitpunkt in genau einem Gehege.}
   \item \todo{z.B. Eine Saisonkarte ist personengebunden und gilt für genau eine Saison.}
