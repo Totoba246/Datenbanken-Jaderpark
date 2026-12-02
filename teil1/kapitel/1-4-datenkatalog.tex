@@ -81,7 +81,7 @@ Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK fü
   45 & \attr{ticketart\_preis} & Aktueller Preis pro Person in \texteuro{} & NUMERIC(6,2) & $\geq 0$, nicht null \\ \hline
   46 & \attr{gueltigkeit} & Gültigkeitsdauer & VARCHAR(6) & \{Tag, Saison\}, nicht null \\ \hline
   47 & \attr{min\_personen} & Mindestanzahl Personen & INTEGER & $\geq 1$, nicht null \\ \hline
-  48 & \attr{braucht\_nachweis} & Nachweis beim Einlass nötig & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
+  48 & \attr{nachweis\_art} & Beim Einlass nötiger Nachweis (leer = keiner) & VARCHAR(40) & z.\,B. Schwerbehindertenausweis, optional \\ \hline
   \multicolumn{5}{|l|}{\entity{Ticket}} \\* \hline
   49 & \attr{ticket\_id} & Eindeutige Ticketnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
   50 & \attr{kaufart} & Verkaufskanal (online ohne Verkäufer) & VARCHAR(6) & \{Online, Kasse\}, nicht null \\ \hline
