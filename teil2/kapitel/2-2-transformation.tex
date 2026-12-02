@@ -10,16 +10,69 @@ Primärschlüssel sind \pk{unterstrichen}, Fremdschlüssel sind
 \fk{kursiv und mit Pfeil} gekennzeichnet. Ist ein Attribut beides, wird es
 als \pkfk{attribut} dargestellt.
 
-\subsection*{Transformationsregeln}
-\begin{itemize}
-  \item Jeder Entitätstyp wird zu einer eigenen Relation.
-  \item 1:N-Beziehungen: Primärschlüssel der 1-Seite wird Fremdschlüssel auf der N-Seite.
-  \item M:N-Beziehungen: eigene Relation mit beiden Primärschlüsseln als zusammengesetztem Primärschlüssel.
-  \item \todo{ggf. 1:1, Generalisierung, schwache Entitäten}
-\end{itemize}
 
 \subsection*{Entstandene Relationen}
-% Beispiel – durch das echte Modell ersetzen:
-\relation{Themenbereich}{\pk{themenbereich\_id}, name, beschreibung}
-\relation{Gehege}{\pk{gehege\_id}, bezeichnung, flaeche\_m2, \fk{themenbereich\_id}}
-\relation{Tier}{\pk{tier\_id}, name, geschlecht, geburtsdatum, \fk{tierart\_id}, \fk{gehege\_id}}
+\subsubsection*{Schritt 1: Elementarrelationen}
+% Ein Entitätstyp -> eine Relation, nur eigene Attribute, noch keine FKs
+\relation{Themenwelt}{\pk{themenwelt\_id}, themenwelt\_name, themenwelt\_beschreibung, datum\_eroeffnung}
+\relation{Anlage}{\pk{anlage\_id}, anlage\_bezeichnung, anlage\_typ, anlage\_status, datum\_fertigstellung}
+\relation{Gehege}{\pk{anlage\_id}, gehege\_flaeche, gehege\_innenbereich, gehege\_wasserbecken}
+\relation{Fahrgeschaeft}{\pk{anlage\_id}, mindestgroesse, mindestalter, plaetze\_pro\_fahrt, noetige\_mitarbeiter, letzte\_pruefung}
+\relation{Gastronomie}{\pk{anlage\_id}, gastro\_art, sitzplaetze, offen\_von, offen\_bis}
+\relation{Tierart}{\pk{tierart\_id}, tierart\_name, wiss\_name, ernaehrungsweise, mindestflaeche, braucht\_wasserbecken, gefaehrdet\_stufe, im\_schutzprogramm}
+\relation{Tier}{\pk{tier\_id}, tier\_name, tier\_geschlecht, tier\_geburtsdatum, ankunftsdatum, abgangsdatum}
+\relation{Besucher}{\pk{besucher\_id}, besucher\_vorname, besucher\_nachname, besucher\_email, besucher\_telefon, besucher\_geburtsdatum, besucher\_foto\_pfad}
+\relation{Ticketart}{\pk{ticketart\_id}, ticketart\_titel, ticketart\_preis, gueltigkeit, min\_personen, nachweis\_art}
+\relation{Ticket}{\pk{ticket\_id}, kaufart, kaufdatum, gueltig\_ab, gueltig\_bis, anzahl\_personen, bezahlter\_preis}
+\relation{Mitarbeiter}{\pk{mitarbeiter\_id}, mitarbeiter\_vorname, mitarbeiter\_nachname, mitarbeiter\_geschlecht, mitarbeiter\_geburtsdatum, mitarbeiter\_strasse, mitarbeiter\_plz, mitarbeiter\_ort, mitarbeiter\_email, mitarbeiter\_telefon, mitarbeiter\_foto\_pfad, rolle, stundenlohn, eintrittsdatum, ueberstunden\_zuschlag, stundenzahl\_woche}
+\relation{Schicht}{\pk{schicht\_id}, schicht\_datum, schicht\_start, schicht\_ende, schicht\_mehrarbeit}
+\relation{Artikel}{\pk{artikel\_id}, artikel\_name, artikel\_kategorie, artikel\_einheit, artikel\_preis}
+\relation{Bestellung}{\pk{bestellung\_id}, lieferant, datum\_aufgeben, datum\_lieferung, bestellung\_status}
+
+\subsubsection*{Schritt 2: Beziehungsrelationen}
+% Ein Beziehungstyp -> eine Relation aus den Schlüsseln der beteiligten Entitäten
+% 1:N: Schlüssel der Seite mit max = 1; M:N: beide Schlüssel zusammen
+\relation{Anl\_TW}{\pk{anlage\_id}, themenwelt\_id}
+\relation{Tier\_TA}{\pk{tier\_id}, tierart\_id}
+\relation{Tier\_Geh}{\pk{tier\_id}, gehege\_id}
+\relation{Ticket\_TA}{\pk{ticket\_id}, ticketart\_id}
+\relation{Ticket\_Bes}{\pk{ticket\_id}, besucher\_id}
+\relation{Ticket\_MA}{\pk{ticket\_id}, verkaeufer\_id}
+\relation{Sch\_MA}{\pk{schicht\_id}, mitarbeiter\_id}
+\relation{Sch\_Anl}{\pk{schicht\_id}, anlage\_id}
+\relation{Best\_MA}{\pk{bestellung\_id}, mitarbeiter\_id}
+\relation{Best\_Anl}{\pk{bestellung\_id}, anlage\_id}
+\relation{Best\_Art}{\pk{bestellung\_id}, \pk{artikel\_id}, bestellmenge, stueckpreis}
+
+\subsubsection*{Schritt 3: Synthese}
+% Relationen mit gleichem Schlüssel zusammenfassen
+\begin{itemize}
+  \item \textsc{Anlage} + \textsc{Anl\_TW} $\rightarrow$ \textsc{Anlage}
+  \item \textsc{Tier} + \textsc{Tier\_TA} + \textsc{Tier\_Geh} $\rightarrow$ \textsc{Tier}
+  \item \textsc{Ticket} + \textsc{Ticket\_TA} + \textsc{Ticket\_Bes} + \textsc{Ticket\_MA} $\rightarrow$ \textsc{Ticket}
+  \item \textsc{Schicht} + \textsc{Sch\_MA} + \textsc{Sch\_Anl} $\rightarrow$ \textsc{Schicht}
+  \item \textsc{Bestellung} + \textsc{Best\_MA} + \textsc{Best\_Anl} $\rightarrow$ \textsc{Bestellung}
+  \item \textsc{Best\_Art} bleibt eigenständig (zusammengesetzter Schlüssel) und heißt \textsc{Bestellposten}.
+\end{itemize}
+
+
+Gehege, Fahrgeschaeft und Gastronomie werden nicht mit Anlage zusammengefasst, obwohl sie denselben Schlüssel \attr{anlage\_id} besitzen. Die Synthese fasst nur Relationen zusammen, die dasselbe Objekt beschreiben. Die Untertypen enthalten jedoch jeweils nur einen Teil der Anlagen und besitzen unterschiedliche Attribute. Eine gemeinsame Relation hätte für jede Anlage zahlreiche leere Attribute, und Pflichtangaben wie die Sitzplätze einer Gastronomie könnten nicht mehr als \texttt{NOT NULL} festgelegt werden.
+
+Der Fremdschlüssel \attr{gehege\_id} in der Relation \textsc{Tier} verweist auf den Primärschlüssel \attr{anlage\_id} der Relation \textsc{Gehege}. Der Rollenname macht deutlich, dass ein Tier nur einem Gehege und keiner beliebigen Anlage zugeordnet werden kann. Ebenso verweist \attr{verkaeufer\_id} in \textsc{Ticket} auf \attr{mitarbeiter\_id} in \textsc{Mitarbeiter} und beschreibt, in welcher Rolle der Mitarbeiter am Ticket beteiligt ist.
+
+\subsection*{Ergebnis: Relationenmodell}
+\relation{Themenwelt}{\pk{themenwelt\_id}, themenwelt\_name, themenwelt\_beschreibung, datum\_eroeffnung}
+\relation{Anlage}{\pk{anlage\_id}, anlage\_bezeichnung, anlage\_typ, anlage\_status, datum\_fertigstellung, \fk{themenwelt\_id}}
+\relation{Gehege}{\pkfk{anlage\_id}, gehege\_flaeche, gehege\_innenbereich, gehege\_wasserbecken}
+\relation{Fahrgeschaeft}{\pkfk{anlage\_id}, mindestgroesse, mindestalter, plaetze\_pro\_fahrt, noetige\_mitarbeiter, letzte\_pruefung}
+\relation{Gastronomie}{\pkfk{anlage\_id}, gastro\_art, sitzplaetze, offen\_von, offen\_bis}
+\relation{Tierart}{\pk{tierart\_id}, tierart\_name, wiss\_name, ernaehrungsweise, mindestflaeche, braucht\_wasserbecken, gefaehrdet\_stufe, im\_schutzprogramm}
+\relation{Tier}{\pk{tier\_id}, tier\_name, tier\_geschlecht, tier\_geburtsdatum, ankunftsdatum, abgangsdatum, \fk{tierart\_id}, \fk{gehege\_id}}
+\relation{Besucher}{\pk{besucher\_id}, besucher\_vorname, besucher\_nachname, besucher\_email, besucher\_telefon, besucher\_geburtsdatum, besucher\_foto\_pfad}
+\relation{Ticketart}{\pk{ticketart\_id}, ticketart\_titel, ticketart\_preis, gueltigkeit, min\_personen, nachweis\_art}
+\relation{Ticket}{\pk{ticket\_id}, kaufart, kaufdatum, gueltig\_ab, gueltig\_bis, anzahl\_personen, bezahlter\_preis, \fk{ticketart\_id}, \fk{besucher\_id}, \fk{verkaeufer\_id}}
+\relation{Mitarbeiter}{\pk{mitarbeiter\_id}, mitarbeiter\_vorname, mitarbeiter\_nachname, mitarbeiter\_geschlecht, mitarbeiter\_geburtsdatum, mitarbeiter\_strasse, mitarbeiter\_plz, mitarbeiter\_ort, mitarbeiter\_email, mitarbeiter\_telefon, mitarbeiter\_foto\_pfad, rolle, stundenlohn, eintrittsdatum, ueberstunden\_zuschlag, stundenzahl\_woche}
+\relation{Schicht}{\pk{schicht\_id}, schicht\_datum, schicht\_start, schicht\_ende, schicht\_mehrarbeit, \fk{mitarbeiter\_id}, \fk{anlage\_id}}
+\relation{Artikel}{\pk{artikel\_id}, artikel\_name, artikel\_kategorie, artikel\_einheit, artikel\_preis}
+\relation{Bestellung}{\pk{bestellung\_id}, lieferant, datum\_aufgeben, datum\_lieferung, bestellung\_status, \fk{mitarbeiter\_id}, \fk{anlage\_id}}
+\relation{Bestellposten}{\pkfk{bestellung\_id}, \pkfk{artikel\_id}, bestellmenge, stueckpreis}

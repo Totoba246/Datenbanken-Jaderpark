@@ -1,17 +1,55 @@
 \section{Normalformen}
 \label{sec:normalformen}
 
-% Aufgabe: Relationen aus 2.2 in dritter Normalform (3NF) auflisten.
-% Tipp: Nicht nur auflisten, sondern pro Relation kurz begründen,
-% warum 1NF/2NF/3NF erfüllt sind (bzw. was zerlegt wurde).
 
-\subsection*{Prüfung der Normalformen}
-\begin{description}
-  \item[1NF] \todo{Alle Attribute atomar, keine Wiederholungsgruppen …}
-  \item[2NF] \todo{Keine partiellen Abhängigkeiten von zusammengesetzten Schlüsseln …}
-  \item[3NF] \todo{Keine transitiven Abhängigkeiten von Nicht-Schlüsselattributen …}
-\end{description}
+Die Relationen aus Kapitel~\ref{sec:transformation} werden nacheinander auf die erste, zweite und dritte Normalform geprüft. Grundlage sind die funktionalen Abhängigkeiten, die sich aus dem Datenkatalog und den Geschäftsregeln (Kapitel~1.3 und~1.4) ergeben.
 
-\subsection*{Relationen in 3NF}
-\relation{Themenbereich}{\pk{themenbereich\_id}, name, beschreibung}
-% ...
+\subsection*{Erste Normalform}
+Eine Relation ist in 1NF, wenn alle Attribute atomar sind und keine Wiederholungsgruppen vorliegen. Bereits im Datenkatalog wurden zusammengesetzte Angaben zerlegt: Namen in Vor- und Nachname, die Adresse der Mitarbeiter in Straße, Postleitzahl und Ort. Alle Attribute haben die Kardinalität~$(0,1)$ oder~$(1,1)$, mehrwertige Attribute kommen nicht vor.
+
+Die typische Wiederholungsgruppe einer Bestellung, nämlich mehrere Positionen mit Artikel, Menge und Preis, wurde schon im ERM als $m{:}n$-Beziehung zwischen \entity{Bestellung} und \entity{Artikel} mit den Beziehungsattributen \attr{bestellmenge} und \attr{stueckpreis} modelliert. Daraus entsteht bei der Transformation direkt die eigene Relation \textsc{Bestellposten}. Alle Relationen sind damit in 1NF.
+
+\subsection*{Zweite Normalform}
+Eine Relation ist in 2NF, wenn sie in 1NF ist und alle Nichtschlüsselattribute voll funktional vom gesamten Schlüssel abhängen. Eine Verletzung ist nur bei zusammengesetzten Schlüsseln möglich. Einzige Relation mit zusammengesetztem Schlüssel ist \textsc{Bestellposten} (\attr{bestellung\_id}, \attr{artikel\_id}).
+
+\begin{itemize}
+  \item \attr{bestellmenge} hängt von beiden Schlüsselteilen ab: Erst Bestellung
+        \emph{und} Artikel zusammen legen fest, wie viel bestellt wurde.
+  \item \attr{stueckpreis} hängt ebenfalls vom gesamten Schlüssel ab. Er ist der
+        Preis des Artikels \emph{zum Zeitpunkt dieser Bestellung}. Würde er nur
+        von \attr{artikel\_id} abhängen, wäre er identisch mit
+        \attr{artikel\_preis} und die 2NF verletzt. Da sich der Listenpreis ändern
+        kann, ist das nicht der Fall.
+\end{itemize}
+Alle übrigen Relationen haben einen einfachen Schlüssel und sind daher automatisch in 2NF.
+
+\subsection*{Dritte Normalform}
+Eine Relation ist in 3NF, wenn sie in 2NF ist und kein Nichtschlüsselattribut transitiv vom Schlüssel abhängt. Folgende Stellen wurden gezielt geprüft, da hier eine transitive Abhängigkeit auf den ersten Blick möglich erscheint:
+
+{\small
+\begin{xltabular}{\textwidth}{@{}l p{4.2cm} X@{}}
+  \toprule
+  \textbf{Relation} & \textbf{Mögliche Abhängigkeit} & \textbf{Prüfung} \\
+  \midrule
+  \endhead
+  \textsc{Mitarbeiter} & \attr{mitarbeiter\_plz} $\rightarrow$ \attr{mitarbeiter\_ort} &
+    Keine funktionale Abhängigkeit: In Deutschland kann eine Postleitzahl mehrere
+    Orte umfassen und ein Ort mehrere Postleitzahlen haben. \\ \addlinespace
+  \textsc{Mitarbeiter} & \attr{rolle} $\rightarrow$ \attr{stundenlohn} &
+    Keine Abhängigkeit: Der Stundenlohn wird individuell vereinbart, Mitarbeiter
+    derselben Rolle können unterschiedlich verdienen. \\ \addlinespace
+  \textsc{Ticket} & \attr{ticketart\_id}, \attr{anzahl\_personen} $\rightarrow$ \attr{bezahlter\_preis} &
+    Keine Abhängigkeit: Der bezahlte Preis kann durch Rabatte oder spätere
+    Preisänderungen vom Preis der Ticketart abweichen. \\ \addlinespace
+  \textsc{Ticket} & \attr{gueltig\_ab}, Ticketart $\rightarrow$ \attr{gueltig\_bis} &
+    Nicht ableitbar: Das Ende einer Saison ist nicht gespeichert und ändert sich
+    jedes Jahr. Nur bei Tageskarten sind beide Daten gleich. \\ \addlinespace
+  \textsc{Bestellung} & \attr{lieferant} $\rightarrow$ \dots &
+    Vom Lieferanten wird nur der Name gespeichert, es hängt kein weiteres
+    Attribut von ihm ab. Weitere Lieferantendaten würden eine eigene Relation
+    erfordern, liegen aber außerhalb des UoD. \\ \addlinespace
+  \bottomrule
+\end{xltabular}}
+
+Abgeleitete Werte wie die Dauer einer Schicht, die Kosten einer Bestellung oder die Überstunden werden nicht gespeichert, sondern bei Bedarf in den Abfragen berechnet (Kapitel~\ref{sec:abfragen}). Damit befinden sich alle Relationen bereits in dritter Normalform. Eine weitere Zerlegung ist nicht erforderlich.
+
