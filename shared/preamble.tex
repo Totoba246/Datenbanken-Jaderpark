@@ -40,8 +40,18 @@
 \pgfplotsset{compat=1.18}
 
 % ---------- Literatur ----------
-\usepackage[backend=biber, style=authoryear, maxbibnames=99]{biblatex}
+\usepackage[backend=biber, style=numeric, sorting=none, maxnames=3, minnames=1,
+            date=short, urldate=short, giveninits=true]{biblatex}
 \addbibresource{../shared/literatur.bib}
+% Zitierstil: (vgl. [1], S.8--9); Nummerierung nach erstem Auftreten
+\DeclareCiteCommand{\parencite}[\mkbibparens]
+  {\usebibmacro{prenote}\printtext{vgl.\addnbspace}}
+  {\usebibmacro{citeindex}\mkbibbrackets{\usebibmacro{cite}}}
+  {\multicitedelim}
+  {\usebibmacro{postnote}}
+\AtBeginBibliography{\setlength{\emergencystretch}{2em}}
+\DeclareFieldFormat{postnote}{S.\,#1}
+\DefineBibliographyStrings{ngerman}{andothers={u.\,a.}, urlseen={zuletzt geprüft:}}
 \setcounter{biburlnumpenalty}{100}
 \setcounter{biburlucpenalty}{100}
 \setcounter{biburllcpenalty}{100}  % lange URLs im Literaturverzeichnis umbrechen

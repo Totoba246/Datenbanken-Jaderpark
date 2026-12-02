@@ -10,17 +10,121 @@
 % und das SQL-DDL ableitbar sind.
 % Tipp: Pro Entitätstyp eine Tabelle; xltabular bricht über Seiten um.
 
-\todo{Kurze Einleitung, Legende: PK = Primärschlüssel, P = Pflichtfeld}
-% ---------- Vorlage: eine Tabelle pro Entitätstyp ----------
-\subsection*{\entity{Tier}}
-\begin{xltabular}{\textwidth}{@{}l X l l c c@{}}
-  \toprule
-  \textbf{Attribut} & \textbf{Beschreibung} & \textbf{Datentyp} & \textbf{Wertemenge} & \textbf{PK} & \textbf{P} \\
-  \midrule
+% NOTIZEN – Attribute, die zu GR/Text passen müssen (aus 1.3):
+%  - Ticket: mitarbeiter_id (FK, NULL erlaubt: Online-Tickets) [Verkäufer-Regel; kaufart]
+%  - Bestellung: anlage_id (FK, Pflicht)
+%  - Bestellung: lieferant (Textattribut, keine eigene Entität)
+%  - Bestellung-Artikel (n:m, enthält): Menge, Stückpreis als Beziehungsattribute
+Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK für Primary Key:% Fremdschlüssel nicht aufgeführt -> ergeben sich aus den Beziehungen (ERM, 1.6)
+% mindestflaeche = pro Tier (für A8: Summe über Tiere im Gehege <= gehege_flaeche)
+{\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
+\begin{xltabular}{\textwidth}{|r|l|>{\raggedright\arraybackslash}X|l|>{\raggedright\arraybackslash}p{3.6cm}|}
+  \hline
+  \textbf{Nr.} & \textbf{Attribut} & \textbf{Beschreibung} & \textbf{Datentyp} & \textbf{Wertemenge} \\
+  \hline
   \endhead
-  \attr{tier\_id}   & Eindeutige Nummer des Tieres & Integer     & $> 0$                 & \checkmark & \checkmark \\
-  \attr{name}       & Rufname                      & Text (50)   & beliebig              &            & \checkmark \\
-  \attr{geschlecht} & Geschlecht des Tieres        & Zeichen (1) & \{m, w, u\}           &            & \checkmark \\
-  \attr{geburtsdatum} & Geburtsdatum (falls bekannt) & Datum     & $\leq$ heute          &            &            \\
-  \bottomrule
-\end{xltabular}
+  \hline
+  \endfoot
+  \multicolumn{5}{|l|}{\entity{Themenwelt}} \\* \hline
+  1 & \attr{themenwelt\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  2 & \attr{themenwelt\_name} & Name & VARCHAR(50) & eindeutig, nicht null \\ \hline
+  3 & \attr{themenwelt\_beschreibung} & Kurzbeschreibung & VARCHAR(255) & optional \\ \hline
+  4 & \attr{datum\_eroeffnung} & Eröffnungsdatum & DATE & $\leq$ heute, optional \\ \hline
+  \multicolumn{5}{|l|}{\entity{Anlage}} \\* \hline
+  5 & \attr{anlage\_id} & Eindeutige Nummer (an Untertypen vererbt) & INTEGER & PK, $> 0$, nicht null \\ \hline
+  6 & \attr{anlage\_bezeichnung} & Name der Anlage & VARCHAR(50) & nicht null \\ \hline
+  7 & \attr{anlage\_typ} & Art der Anlage, passend zum Untertyp & VARCHAR(15) & \{Gehege, Fahrgeschäft, Gastronomie\}, nicht null \\ \hline
+  8 & \attr{anlage\_status} & Aktueller Betriebszustand & VARCHAR(15) & \{geöffnet, geschlossen, Wartung\}, nicht null \\ \hline
+  9 & \attr{datum\_fertigstellung} & Datum der Fertigstellung & DATE & $\leq$ heute, optional \\ \hline
+  \multicolumn{5}{|l|}{\entity{Gehege}} \\* \hline
+  10 & \attr{gehege\_flaeche} & Fläche des Geheges in m\textsuperscript{2} & NUMERIC(8,2) & $> 0$, nicht null \\ \hline
+  11 & \attr{gehege\_innenbereich} & Gehege hat einen Innenbereich & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
+  12 & \attr{gehege\_wasserbecken} & Gehege hat ein Wasserbecken & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Fahrgeschäft}} \\* \hline
+  13 & \attr{mindestgroesse} & Mindestgröße in cm (leer = keine) & INTEGER & 75 -- 140, optional \\ \hline
+  14 & \attr{mindestalter} & Mindestalter in Jahren (leer = keines) & INTEGER & 0 -- 18, optional \\ \hline
+  15 & \attr{plaetze\_pro\_fahrt} & Plätze pro Fahrt & INTEGER & $> 0$, nicht null \\ \hline
+  16 & \attr{noetige\_mitarbeiter} & Nötiges Personal & INTEGER & $\geq 1$, nicht null \\ \hline
+  17 & \attr{letzte\_pruefung} & Letzte Sicherheitsprüfung & DATE & $\leq$ heute, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Gastronomie}} \\* \hline
+  18 & \attr{gastro\_art} & Art & VARCHAR(15) & \{Imbiss, Restaurant, Kiosk\}, nicht null \\ \hline
+  19 & \attr{sitzplaetze} & Anzahl Sitzplätze (0 bei reinem Kiosk) & INTEGER & $\geq 0$, nicht null \\ \hline
+  20 & \attr{offen\_von} & Tägliche Öffnungszeit Beginn & TIME & nicht null \\ \hline
+  21 & \attr{offen\_bis} & Tägliche Öffnungszeit Ende & TIME & $>$ offen\_von, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Tierart}} \\* \hline
+  22 & \attr{tierart\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  23 & \attr{tierart\_name} & Deutscher Name & VARCHAR(50) & nicht null \\ \hline
+  24 & \attr{wiss\_name} & Wissenschaftlicher Name & VARCHAR(80) & eindeutig, nicht null \\ \hline
+  25 & \attr{ernaehrungsweise} & Ernährungstyp & VARCHAR(15) & \{Pflanzenfresser, Fleischfresser, Allesfresser\}, nicht null \\ \hline
+  26 & \attr{mindestflaeche} & Mindestfläche pro Tier in m\textsuperscript{2} & NUMERIC(7,2) & $> 0$, nicht null \\ \hline
+  27 & \attr{braucht\_wasserbecken} & Art benötigt ein Wasserbecken & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
+  28 & \attr{gefaehrdet\_stufe} & Gefährdungsstatus nach IUCN & VARCHAR(2) & \{LC, NT, VU, EN, CR, EW, EX\}, nicht null \\ \hline
+  29 & \attr{im\_schutzprogramm} & In Erhaltungszuchtprogramm (z.\,B. EEP) & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Tier}} \\* \hline
+  30 & \attr{tier\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  31 & \attr{tier\_name} & Rufname & VARCHAR(30) & optional \\ \hline
+  32 & \attr{tier\_geschlecht} & Geschlecht des Tieres (u = unbekannt) & CHAR(1) & \{m, w, u\}, nicht null \\ \hline
+  33 & \attr{tier\_geburtsdatum} & Geburtsdatum (falls bekannt) & DATE & $\leq$ heute, optional \\ \hline
+  34 & \attr{ankunftsdatum} & Datum der Ankunft im Park & DATE & $\geq$ tier\_geburtsdatum, nicht null \\ \hline
+  35 & \attr{abgangsdatum} & Abgang (Tod, Abgabe), leer = im Park & DATE & $\geq$ ankunftsdatum, optional \\ \hline
+  \multicolumn{5}{|l|}{\entity{Besucher}} \\* \hline
+  36 & \attr{besucher\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  37 & \attr{besucher\_vorname} & Vorname & VARCHAR(30) & nicht null \\ \hline
+  38 & \attr{besucher\_nachname} & Nachname & VARCHAR(30) & nicht null \\ \hline
+  39 & \attr{besucher\_email} & E-Mail-Adresse & VARCHAR(100) & eindeutig, enthält @, nicht null \\ \hline
+  40 & \attr{besucher\_telefon} & Telefonnummer & VARCHAR(20) & optional \\ \hline
+  41 & \attr{besucher\_geburtsdatum} & Geburtsdatum & DATE & $\leq$ heute, optional \\ \hline
+  42 & \attr{besucher\_foto\_pfad} & Foto für die Saisonkarte (Pfad) & VARCHAR(255) & optional \\ \hline
+  \multicolumn{5}{|l|}{\entity{Ticketart}} \\* \hline
+  43 & \attr{ticketart\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  44 & \attr{ticketart\_titel} & Bezeichnung & VARCHAR(40) & eindeutig, nicht null \\ \hline
+  45 & \attr{ticketart\_preis} & Aktueller Preis pro Person in \texteuro{} & NUMERIC(6,2) & $\geq 0$, nicht null \\ \hline
+  46 & \attr{gueltigkeit} & Gültigkeitsdauer & VARCHAR(6) & \{Tag, Saison\}, nicht null \\ \hline
+  47 & \attr{min\_personen} & Mindestanzahl Personen & INTEGER & $\geq 1$, nicht null \\ \hline
+  48 & \attr{braucht\_nachweis} & Nachweis beim Einlass nötig & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Ticket}} \\* \hline
+  49 & \attr{ticket\_id} & Eindeutige Ticketnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  50 & \attr{kaufart} & Verkaufskanal (online ohne Verkäufer) & VARCHAR(6) & \{Online, Kasse\}, nicht null \\ \hline
+  51 & \attr{kaufdatum} & Datum des Kaufs & DATE & $\leq$ heute, nicht null \\ \hline
+  52 & \attr{gueltig\_ab} & Erster gültiger Tag & DATE & $\geq$ kaufdatum, nicht null \\ \hline
+  53 & \attr{gueltig\_bis} & Letzter gültiger Tag & DATE & $\geq$ gueltig\_ab, nicht null \\ \hline
+  54 & \attr{anzahl\_personen} & Anzahl Personen auf dem Ticket & INTEGER & $\geq$ min\_personen, nicht null \\ \hline
+  55 & \attr{bezahlter\_preis} & Bezahlter Gesamtpreis in \texteuro{} & NUMERIC(7,2) & $\geq 0$, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Mitarbeiter}} \\* \hline
+  56 & \attr{mitarbeiter\_id} & Personalnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  57 & \attr{mitarbeiter\_vorname} & Vorname & VARCHAR(30) & nicht null \\ \hline
+  58 & \attr{mitarbeiter\_nachname} & Nachname & VARCHAR(30) & nicht null \\ \hline
+  59 & \attr{mitarbeiter\_geschlecht} & Geschlecht & CHAR(1) & \{m, w, d\}, optional \\ \hline
+  60 & \attr{mitarbeiter\_geburtsdatum} & Geburtsdatum & DATE & $\leq$ heute $-$ 18 Jahre, nicht null \\ \hline
+  61 & \attr{mitarbeiter\_strasse} & Straße und Hausnummer & VARCHAR(50) & nicht null \\ \hline
+  62 & \attr{mitarbeiter\_plz} & Postleitzahl & VARCHAR(5) & 5 Ziffern, nicht null \\ \hline
+  63 & \attr{mitarbeiter\_ort} & Wohnort & VARCHAR(40) & nicht null \\ \hline
+  64 & \attr{mitarbeiter\_email} & Dienstliche E-Mail-Adresse & VARCHAR(100) & eindeutig, enthält @, nicht null \\ \hline
+  65 & \attr{mitarbeiter\_telefon} & Telefonnummer & VARCHAR(20) & optional \\ \hline
+  66 & \attr{mitarbeiter\_foto\_pfad} & Foto für den Dienstausweis (Pfad) & VARCHAR(255) & optional \\ \hline
+  67 & \attr{rolle} & Tätigkeitsbereich & VARCHAR(15) & \{Tierpflege, Gastronomie, Technik, Kasse, Verwaltung\}, nicht null \\ \hline
+  68 & \attr{stundenlohn} & Bruttostundenlohn in \texteuro{} & NUMERIC(5,2) & $\geq$ gesetzl. Mindestlohn, nicht null \\ \hline
+  69 & \attr{eintrittsdatum} & Datum des Arbeitsbeginns & DATE & $>$ mitarbeiter\_geburtsdatum, nicht null \\ \hline
+  70 & \attr{ueberstunden\_zuschlag} & Überstundenzuschlag in \% & NUMERIC(5,2) & $\geq 0$, nicht null \\ \hline
+  71 & \attr{stundenzahl\_woche} & Wochenarbeitszeit laut Vertrag (h) & NUMERIC(4,1) & $0 < x \leq 48$, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Schicht}} \\* \hline
+  72 & \attr{schicht\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  73 & \attr{schicht\_datum} & Tag & DATE & nicht null \\ \hline
+  74 & \attr{schicht\_start} & Beginn & TIME & nicht null \\ \hline
+  75 & \attr{schicht\_ende} & Ende (nicht über Mitternacht) & TIME & $>$ schicht\_start, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Artikel}} \\* \hline
+  76 & \attr{artikel\_id} & Eindeutige Artikelnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  77 & \attr{artikel\_name} & Bezeichnung & VARCHAR(60) & eindeutig, nicht null \\ \hline
+  78 & \attr{artikel\_kategorie} & Kategorie & VARCHAR(15) & \{Futter, Einstreu, Reinigung, Sonstiges\}, nicht null \\ \hline
+  79 & \attr{artikel\_einheit} & Mengeneinheit & VARCHAR(6) & \{kg, Stück, Ballen, Liter\}, nicht null \\ \hline
+  80 & \attr{artikel\_preis} & Listenpreis pro Einheit in \texteuro{} & NUMERIC(7,2) & $\geq 0$, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{Bestellung}} \\* \hline
+  81 & \attr{bestellung\_id} & Eindeutige Bestellnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
+  82 & \attr{lieferant} & Name des Lieferanten & VARCHAR(60) & nicht null \\ \hline
+  83 & \attr{datum\_aufgeben} & Datum & DATE & $\leq$ heute, nicht null \\ \hline
+  84 & \attr{datum\_lieferung} & Lieferdatum (leer = offen) & DATE & $\geq$ datum\_aufgeben, optional \\ \hline
+  85 & \attr{bestellung\_status} & Bearbeitungsstand & VARCHAR(10) & \{offen, geliefert, storniert\}, nicht null \\ \hline
+  \multicolumn{5}{|l|}{\entity{enthält} (Beziehung Bestellung -- Artikel)} \\* \hline
+  86 & \attr{bestellmenge} & Bestellte Menge in der Artikeleinheit & NUMERIC(7,2) & $> 0$, nicht null \\ \hline
+  87 & \attr{stueckpreis} & Preis pro Einheit bei Bestellung in \texteuro{} & NUMERIC(7,2) & $\geq 0$, nicht null \\ \hline
+\end{xltabular}}
