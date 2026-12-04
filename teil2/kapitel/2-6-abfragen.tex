@@ -1,13 +1,22 @@
 \section{Abfragen}
 \label{sec:abfragen}
 
-% Aufgabe: Top-10-Anfragen aus Teil 1 (Kapitel 1.5) in korrekter SQL-Syntax,
-% per Copy & Paste ausführbar. RDBMS angeben.
-% Jede Abfrage liegt als eigene Datei in sql/03_abfragen/A01.sql ... A10.sql.
+Die Abfragen setzen die Anfragen A1 bis A10 aus Kapitel~1.5 von Teil~1 um.
 
-Die Abfragen setzen die Anfragen A1 bis A10 aus Kapitel~1.5 von Teil~1 um
-und wurden mit \textbf{\RDBMS} auf den Daten aus Kapitel~\ref{sec:inserts}
-getestet.
+\subsection*{Vorbemerkungen}
+\begin{itemize}
+  \item \textbf{Beispielwerte statt Parameter:} SQL kennt keine Variablen. Werte, die
+        in einer Anwendung als Parameter übergeben würden, etwa eine Ticketnummer,
+        ein Prüfdatum oder ein Zeitraum, sind deshalb als Beispielwerte fest
+        eingetragen. In einer Anwendung würden an diesen Stellen Platzhalter
+        (Prepared Statements) verwendet.
+  \item \textbf{Feste Daten statt \texttt{CURRENT\_DATE}:} Alle Abfragen verwenden
+        feste Datumswerte, die zu den Testdaten passen. So liefern sie unabhängig vom
+        Zeitpunkt der Ausführung dasselbe, nachvollziehbare Ergebnis. Datumswerte
+        stehen im ISO-Format \texttt{DATE 'JJJJ-MM-TT'}.
+  \item \textbf{Vereinfachungen} werden jeweils bei der betroffenen Abfrage
+        begründet.
+\end{itemize}
 
 % \abfrage{Nr}{Titel}{Beschreibung}
 \newcommand{\abfrage}[3]{%
@@ -16,6 +25,74 @@ getestet.
   \lstinputlisting{../sql/03_abfragen/A#1.sql}
 }
 
-\abfrage{01}{\todo{Titel}}{\todo{Was liefert die Abfrage?}}
-% \abfrage{02}{...}{...}
-% ... bis A10
+\abfrage{01}{Gültigkeit eines Tickets}{%
+Die Abfrage prüft, ob Ticket~7 am 14.08.2026 gültig ist und welcher Nachweis beim
+Einlass vorgezeigt werden muss. Gültig ist ein Ticket, wenn das Prüfdatum zwischen
+\attr{gueltig\_ab} und \attr{gueltig\_bis} liegt (\texttt{BETWEEN}). Mit
+\texttt{CASE} wird daraus der Text \enquote{gültig} oder \enquote{nicht gültig}.
+
+Da Nachweise laut Geschäftsregel nur vorgezeigt und nicht gespeichert werden, gibt
+die Abfrage lediglich aus, \emph{welcher} Nachweis nötig ist. Die Prüfung selbst
+erfolgt durch das Kassenpersonal. Bei Ticketarten ohne Nachweispflicht ist
+\attr{nachweis\_art} leer.
+
+\emph{Ergebnis:} Ticket~7 ist eine Tageskarte für Schwerbehinderte, am Prüftag
+gültig, ein Schwerbehindertenausweis ist vorzuzeigen.}
+
+\abfrage{02}{Unterbesetzte Fahrgeschäfte}{%
+Die Abfrage vergleicht je Fahrgeschäft und Tag die Zahl der eingeteilten
+Mitarbeiter mit der Zahl der nötigen Mitarbeiter. \texttt{COUNT(DISTINCT ...)}
+sorgt dafür, dass ein Mitarbeiter mit mehreren Schichten am selben Tag nur einmal
+gezählt wird.
+
+\emph{Vereinfachung:} Gezählt wird, wer an dem Tag eingeteilt ist. Ob die
+Mitarbeiter auch gleichzeitig anwesend sind, wird nicht geprüft. Eine exakte Prüfung
+müsste die Besetzung zu jedem Zeitpunkt ermitteln, an dem eine Schicht beginnt oder
+endet, und daraus das Minimum bilden. Das erfordert deutlich komplexere Abfragen. In
+der Praxis würde man feste Schichtmodelle (z.\,B. Früh- und Spätschicht) als eigene
+Entität führen und die Besetzung je Schichtfenster prüfen. Außerdem erscheinen nur
+Tage, an denen für das Fahrgeschäft mindestens eine Schicht eingetragen ist. Da
+Betriebstage im Modell nicht erfasst werden, lässt sich ein Fahrgeschäft ohne
+Schicht nicht von einem geschlossenen unterscheiden.
+
+\emph{Ergebnis:} Der Ziegelblitz ist am 14.08.2026 mit einem von zwei nötigen
+Mitarbeitern unterbesetzt.}
+
+\abfrage{03}{Bestellkosten in einem Zeitraum}{%
+Die Abfrage summiert Menge mal Stückpreis aller im November 2026 aufgegebenen,
+nicht stornierten Bestellungen. Verwendet wird der Stückpreis zum Bestellzeitpunkt
+aus \textsc{Bestellposten}, nicht der aktuelle Artikelpreis. So bleiben die Kosten
+vergangener Bestellungen auch nach Preisänderungen korrekt. Maßgeblich ist das
+Datum der Bestellung, da die Kosten mit der Bestellung verbindlich entstehen. Offene
+Bestellungen zählen deshalb mit.
+
+\emph{Ergebnis:} 1.642,00\,€. Die stornierte Bestellung und die Bestellung aus dem
+Oktober sind nicht enthalten.}
+
+\abfrage{04}{Personalkosten in einem Zeitraum}{%
+Die Abfrage berechnet die Personalkosten für August 2026 je Mitarbeiter. Sie
+bestehen aus zwei Teilen:
+\begin{itemize}
+  \item \emph{Grundgehalt:} vertragliche Wochenstunden $\times$ 4,33 Wochen
+        ($= 52/12$) $\times$ Stundenlohn. Es wird unabhängig von den geplanten
+        Schichten gezahlt und deckt damit auch Urlaub und Krankheit ab.
+  \item \emph{Mehrarbeit:} Minuten $/\,60 \times$ Stundenlohn $\times$
+        $(1 + \mathrm{Zuschlag}/100)$.
+\end{itemize}
+
+Mit einem \texttt{LEFT JOIN} erscheinen auch Mitarbeiter ohne Schicht im Monat,
+etwa an der Kasse. Die Zeitraumbedingung steht deshalb in der \texttt{ON}-Klausel:
+Im \texttt{WHERE} würde sie diese Mitarbeiter wieder ausschließen. Ihre fehlende
+Mehrarbeit wird mit \texttt{COALESCE} zu~0. Das Grundgehalt steht außerhalb von
+\texttt{SUM}, da der Join je Schicht eine Zeile erzeugt und es sonst mehrfach
+gezählt würde.
+
+Berücksichtigt werden nur Mitarbeiter, die bis zum Monatsende eingetreten sind. Da
+Arbeitsverhältnisse laut Geschäftsregel stets zum Monatsersten beginnen, ist keine
+anteilige Berechnung nötig. \emph{Vereinfachung:} Unbezahlte Abwesenheiten und
+Austritte werden im Modell nicht abgebildet.
+
+\emph{Ergebnis:} Fünf Mitarbeiter, darunter die Kassiererin ohne Schicht, mit
+Personalkosten zwischen 1.368,28\,€ und 3.644,14\,€.}
+
+% A05 bis A10 folgen

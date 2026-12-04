@@ -1,12 +1,59 @@
 \section{Daten einfügen}
 \label{sec:inserts}
 
-% Aufgabe: Pro Tabelle 5 Tupel per INSERT, per Copy & Paste ausführbar.
-% RDBMS angeben. Code kommt aus sql/02_inserts.sql.
-% Reihenfolge beachten: erst referenzierte Tabellen, dann abhängige.
+Die folgenden Anweisungen füllen die Tabellen aus Kapitel~\ref{sec:ddl}. Sie setzen voraus, dass zuvor das Skript aus
+Kapitel~\ref{sec:ddl} ausgeführt wurde.
 
-Die folgenden Anweisungen fügen pro Tabelle fünf Tupel ein
-(getestet mit \textbf{\RDBMS}). Sie setzen voraus, dass zuvor das Skript
-aus Kapitel~\ref{sec:ddl} ausgeführt wurde.
+\subsection*{Herkunft der Daten}
+Die Namen der Themenwelten, Anlagen, Tierarten und Tiere, Mindestgröße und
+Mindestalter der Fahrgeschäfte sowie der Preis der Saisonkarte stammen von der
+Website des Jaderparks \parencite{jaderparkattraktionen, jaderparktiere,
+jaderparkpreise}. Alle übrigen Werte sind fiktive Testdaten: Personen, Flächen und
+Mindestflächen, Termine, die übrigen Preise, Lieferanten und die Zuordnung einiger
+Anlagen zu Themenwelten. Insbesondere die Flächenangaben lassen keine Rückschlüsse
+auf die tatsächliche Tierhaltung im Jaderpark zu.
+
+\subsection*{Anzahl der Tupel}
+Grundsätzlich enthält jede Tabelle fünf Tupel. Zwei Ausnahmen ergeben sich aus dem
+Modell:
+\begin{itemize}
+  \item \textsc{Anlage} enthält 15 Tupel. Durch die Generalisierung gehört zu jedem
+        Gehege, Fahrgeschäft und jeder Gastronomie eine eigene Anlage. Bei je fünf
+        Tupeln in den drei Untertyp-Relationen ergeben sich 15 Anlagen.
+  \item \textsc{Ticket} enthält acht Tupel. Jeder Besucher besitzt laut Modell
+        mindestens eine Saisonkarte, bei fünf Besuchern also fünf Saisonkarten.
+        Drei weitere Tickets sorgen dafür, dass auch Tageskarten, die Karte für
+        Schwerbehinderte und eine Gruppenkarte vorkommen.
+\end{itemize}
+
+\subsection*{Auswahl der Testdaten}
+Die Testdaten sind so gewählt, dass die Abfragen aus Kapitel~\ref{sec:abfragen}
+aussagekräftige Ergebnisse liefern:
+\begin{itemize}
+  \item Es gibt Ticketarten mit und ohne Nachweispflicht sowie eine Saisonkarte,
+        deren bezahlter Preis durch einen Rabatt vom Listenpreis abweicht (A1).
+  \item Am 14.08.2026 ist der Ziegelblitz mit einem statt zwei Mitarbeitern
+        unterbesetzt (A2).
+  \item Es gibt gelieferte, offene und stornierte Bestellungen in verschiedenen
+        Monaten (A3).
+  \item Drei Schichten enthalten Mehrarbeit, und eine Mitarbeiterin an der Kasse hat
+        keine Schicht (A4).
+  % TODO: Punkte für A5 bis A10 ergänzen
+\end{itemize}
+
+\subsection*{Hinweise zur Schreibweise}
+\begin{itemize}
+  \item Je Tabelle werden alle Tupel in einer \texttt{INSERT}-Anweisung mit
+        mehreren Wertelisten eingefügt.
+  \item Die Reihenfolge der Anweisungen folgt den Fremdschlüsseln: Referenzierte
+        Tabellen werden zuerst befüllt.
+  \item Ein Apostroph innerhalb einer Zeichenkette wird verdoppelt, z.\,B.
+        \texttt{'Sally''s Futterstall'}.
+  \item Fehlende oder nicht zutreffende Angaben sind \texttt{NULL}, etwa ein
+        unbekanntes Geburtsdatum, eine Ticketart ohne Nachweispflicht oder ein
+        Online-Ticket ohne Verkäufer.
+  \item Datumswerte stehen im ISO-Format \texttt{'JJJJ-MM-TT'}, die Mehrarbeit in
+        Minuten.
+\end{itemize}
 
 \lstinputlisting{../sql/02_inserts.sql}
