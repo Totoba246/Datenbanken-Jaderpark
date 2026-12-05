@@ -20,10 +20,11 @@ Modell:
   \item \textsc{Anlage} enthält 15 Tupel. Durch die Generalisierung gehört zu jedem
         Gehege, Fahrgeschäft und jeder Gastronomie eine eigene Anlage. Bei je fünf
         Tupeln in den drei Untertyp-Relationen ergeben sich 15 Anlagen.
-  \item \textsc{Ticket} enthält acht Tupel. Jeder Besucher besitzt laut Modell
+  \item \textsc{Ticket} enthält 9 Tupel. Jeder Besucher besitzt laut Modell
         mindestens eine Saisonkarte, bei fünf Besuchern also fünf Saisonkarten.
         Drei weitere Tickets sorgen dafür, dass auch Tageskarten, die Karte für
-        Schwerbehinderte und eine Gruppenkarte vorkommen.
+        Schwerbehinderte und eine Gruppenkarte vorkommen, außerdem gitb es einen Besucher, welcher bereits eine Saisonkarte für nächstes Jahr hat.
+      \item \textsc{Tier} enthält 6 Tupel, um bei Anfrage A06, auch ein Tier das abgegangen ist zu haben.
 \end{itemize}
 
 \subsection*{Auswahl der Testdaten}
@@ -38,6 +39,7 @@ aussagekräftige Ergebnisse liefern:
         Monaten (A3).
   \item Drei Schichten enthalten Mehrarbeit, und eine Mitarbeiterin an der Kasse hat
         keine Schicht (A4).
+  \item Die Kattaanlage ist bewusst zu klein gewählt (A8).
   % TODO: Punkte für A5 bis A10 ergänzen
 \end{itemize}
 

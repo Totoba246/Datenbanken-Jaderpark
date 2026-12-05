@@ -1,3 +1,4 @@
+CREATE VIEW personalkosten_august_2026 AS
 SELECT m.mitarbeiter_id,
        m.mitarbeiter_vorname,
        m.mitarbeiter_nachname,
@@ -12,5 +13,11 @@ LEFT JOIN schicht s ON s.mitarbeiter_id = m.mitarbeiter_id
                    AND s.schicht_datum BETWEEN DATE '2026-08-01' AND DATE '2026-08-31'
 WHERE m.eintrittsdatum <= DATE '2026-08-31'
 GROUP BY m.mitarbeiter_id, m.mitarbeiter_vorname, m.mitarbeiter_nachname,
-         m.stundenzahl_woche, m.stundenlohn
-ORDER BY m.mitarbeiter_id;
+         m.stundenzahl_woche, m.stundenlohn;
+
+SELECT *
+FROM personalkosten_august_2026
+ORDER BY mitarbeiter_id;
+
+SELECT SUM(personalkosten) AS gesamtkosten
+FROM personalkosten_august_2026;

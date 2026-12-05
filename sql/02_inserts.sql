@@ -60,14 +60,15 @@ INSERT INTO tier (tier_id, tier_name, tier_geschlecht, tier_geburtsdatum, ankunf
   (1, 'Kibibi', 'w', NULL, '2022-06-01', NULL, 1, 101),
   (2, 'Swadi', 'w', NULL, '2015-05-12', NULL, 2, 102),
   (3, 'Pepita', 'w', NULL, '2019-09-03', NULL, 4, 103),
-  (4, NULL, 'u', '2026-04-18', '2026-04-18', NULL, 3, 104),
-  (5, NULL, 'u', '2026-04-18', '2026-04-18', NULL, 3, 104);
+  (4, 'Percy', 'u', '2026-04-18', '2026-04-18', NULL, 3, 104),
+  (5, 'Grover', 'u', '2026-04-18', '2026-04-18', NULL, 3, 104),
+  (6, 'Anabeth', 'w', NULL, '2018-05-10', '2026-09-15', 3, 104);
 
 INSERT INTO besucher (besucher_id, besucher_vorname, besucher_nachname, besucher_email, besucher_telefon, besucher_geburtsdatum, besucher_foto_pfad) VALUES
   (1, 'Anna', 'Meyer', 'anna.meyer@example.de', '+49 4454 123456', '1990-07-14', 'fotos/b1.jpg'),
   (2, 'Lukas', 'Schmidt', 'lukas.schmidt@example.de', NULL, '1985-02-03', 'fotos/b2.jpg'),
   (3, 'Fenja', 'Harms', 'fenja.harms@example.de', '+49 441 987654', '2012-09-30', 'fotos/b3.jpg'),
-  (4, 'Tim', 'Brötje', 'tim.broetje@example.de', NULL, '1978-11-21', 'fotos/b4.jpg'),
+  (4, 'Luke', 'Castellan', 'tim.broetje@example.de', NULL, '1978-11-21', 'fotos/b4.jpg'),
   (5, 'Marie', 'Lüken', 'marie.lueken@example.de', '+49 4451 55555', '2001-04-08', 'fotos/b5.jpg');
 
 INSERT INTO ticketart (ticketart_id, ticketart_titel, ticketart_preis, gueltigkeit, min_personen, nachweis_art) VALUES
@@ -93,6 +94,7 @@ INSERT INTO ticket (ticket_id, kaufart, kaufdatum, gueltig_ab, gueltig_bis, anza
   (6, 'Kasse', '2026-08-14', '2026-08-14', '2026-08-14', 2, 65.00, 1, NULL, 4),
   (7, 'Kasse', '2026-08-14', '2026-08-14', '2026-08-14', 1, 26.00, 3, NULL, 4),
   (8, 'Kasse', '2026-09-03', '2026-09-03', '2026-09-03', 22, 594.00, 4, NULL, 4);
+  (9, 'Kasse', '2026-04-11', '2026-04-11', '2026-12-31', 1, 104.00, 5, 4, 4);
 
 INSERT INTO schicht (schicht_id, schicht_datum, schicht_start, schicht_ende, mehrarbeit_min, mitarbeiter_id, anlage_id) VALUES
   (1, '2026-08-14', '09:00', '17:00', 30, 3, 201),
