@@ -1,14 +1,14 @@
 \section{Daten einfügen}
 \label{sec:inserts}
 
-Die folgenden Anweisungen füllen die Tabellen aus Kapitel~\ref{sec:ddl}. Sie setzen voraus, dass zuvor das Skript aus
+Die folgenden Anweisungen füllen die Tabellen aus Kapitel~\ref{sec:ddl} und sind für \textbf{\RDBMS} geschrieben. Sie setzen voraus, dass zuvor das Skript aus Kapitel~\ref{sec:ddl} ausgeführt wurde. Sie setzen voraus, dass zuvor das Skript aus
 Kapitel~\ref{sec:ddl} ausgeführt wurde.
 
 \subsection*{Herkunft der Daten}
-Die Namen der Themenwelten, Anlagen, Tierarten und Tiere, Mindestgröße und
+Die Namen der Themenwelten, Anlagen, Tierarten und Mindestgröße und
 Mindestalter der Fahrgeschäfte sowie der Preis der Saisonkarte stammen von der
 Website des Jaderparks \parencite{jaderparkattraktionen, jaderparktiere,
-jaderparkpreise}. Alle übrigen Werte sind fiktive Testdaten: Personen, Flächen und
+jaderparkpreise}.Die Tiernamen sind teilwiese ebenfalls von der Website übernommen, teilweise aber auch fiktive Daten. Alle übrigen Werte sind fiktive Testdaten: Personen, Flächen und
 Mindestflächen, Termine, die übrigen Preise, Lieferanten und die Zuordnung einiger
 Anlagen zu Themenwelten. Insbesondere die Flächenangaben lassen keine Rückschlüsse
 auf die tatsächliche Tierhaltung im Jaderpark zu.
@@ -36,10 +36,14 @@ aussagekräftige Ergebnisse liefern:
   \item Am 14.08.2026 ist der Ziegelblitz mit einem statt zwei Mitarbeitern
         unterbesetzt (A2).
   \item Es gibt gelieferte, offene und stornierte Bestellungen in verschiedenen
-        Monaten (A3).
+        Monaten (A3, A5).
   \item Drei Schichten enthalten Mehrarbeit, und eine Mitarbeiterin an der Kasse hat
         keine Schicht (A4).
-  \item Die Kattaanlage ist bewusst zu klein gewählt (A8).
+  \item Zwei im Park geborene Kattas und ein abgegebener Katta im Jahr 2026 (A6).
+  \item Ein Besucher besitzt Saisonkarten für 2026 und 2027, die übrigen nur für 2026 (A7).
+  \item Die Katta-Anlage ist bewusst zu klein gewählt, der Streichelzoo hat keine Tiere (A8).
+  \item Die Prüfdaten der Fahrgeschäfte liegen vor, innerhalb und nach dem Betrachtungszeitraum, eine Prüfung ist überfällig (A9).
+  \item Die Themenwelten sind unterschiedlich ausgestattet, einige haben keine Tiere oder keine Gastronomie (A10).
   % TODO: Punkte für A5 bis A10 ergänzen
 \end{itemize}
 

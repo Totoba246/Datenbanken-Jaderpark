@@ -109,7 +109,7 @@
 \newcommand{\pkfk}[1]{\underline{\textit{#1}}\,$\uparrow$}
 
 % Relation hinschreiben:  \relation{Tier}{\pk{tier_id}, name, \fk{gehege_id}}
-\newcommand{\relation}[2]{\noindent\textsc{#1}\,(#2)\par\smallskip}
+\newcommand{\relation}[2]{{\noindent\raggedright\textsc{#1}\,(#2)\par}\smallskip}
 
 % Kardinalität (min,max)
 \newcommand{\minmax}[2]{$(#1,#2)$}
@@ -121,3 +121,4 @@
 % Sichtbare TODO-Markierung (vor Abgabe alle entfernen!)
 % (Textfarbe statt Box, damit lange TODOs normal umbrechen)
 \newcommand{\todo}[1]{\textcolor{red!75!black}{\textbf{[TODO: #1]}}}
+

@@ -3,6 +3,7 @@
 -- =============================================================
 
 -- Bestehende Tabellen entfernen (umgekehrte Reihenfolge wegen Fremdschlüsseln)
+DROP VIEW IF EXISTS personalkosten_august_2026; -- wird in A04 angelegt
 DROP TABLE IF EXISTS bestellposten;
 DROP TABLE IF EXISTS bestellung;
 DROP TABLE IF EXISTS artikel;
@@ -137,7 +138,7 @@ CREATE TABLE schicht (
   schicht_datum      DATE     NOT NULL,
   schicht_start      TIME     NOT NULL,
   schicht_ende       TIME     NOT NULL,
-  mehrarbeit_min INTEGER  NOT NULL,
+  mehrarbeit_min INTEGER  NOT NULL DEFAULT 0,
   mitarbeiter_id     INTEGER  NOT NULL REFERENCES mitarbeiter (mitarbeiter_id),
   anlage_id          INTEGER  NOT NULL REFERENCES anlage (anlage_id)
 );

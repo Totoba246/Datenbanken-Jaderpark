@@ -53,3 +53,20 @@ Eine Relation ist in 3NF, wenn sie in 2NF ist und kein Nichtschlüsselattribut t
 
 Abgeleitete Werte wie die Dauer einer Schicht, die Kosten einer Bestellung oder die Überstunden werden nicht gespeichert, sondern bei Bedarf in den Abfragen berechnet (Kapitel~\ref{sec:abfragen}). Damit befinden sich alle Relationen bereits in dritter Normalform. Eine weitere Zerlegung ist nicht erforderlich.
 
+\subsection*{Relationen in dritter Normalform}
+Die Relationen entsprechen unverändert dem Ergebnis aus Kapitel~\ref{sec:transformation}:
+\relation{Themenwelt}{\pk{themenwelt\_id}, themenwelt\_name, themenwelt\_beschreibung, datum\_eroeffnung}
+\relation{Anlage}{\pk{anlage\_id}, anlage\_bezeichnung, anlage\_typ, anlage\_status, datum\_fertigstellung, \fk{themenwelt\_id}}
+\relation{Gehege}{\pkfk{anlage\_id}, gehege\_flaeche, gehege\_innenbereich, gehege\_wasserbecken}
+\relation{Fahrgeschaeft}{\pkfk{anlage\_id}, mindestgroesse, mindestalter, plaetze\_pro\_fahrt, noetige\_mitarbeiter, letzte\_pruefung}
+\relation{Gastronomie}{\pkfk{anlage\_id}, gastro\_art, sitzplaetze, offen\_von, offen\_bis}
+\relation{Tierart}{\pk{tierart\_id}, tierart\_name, wiss\_name, ernaehrungsweise, mindestflaeche, braucht\_wasserbecken, gefaehrdet\_stufe, im\_schutzprogramm}
+\relation{Tier}{\pk{tier\_id}, tier\_name, tier\_geschlecht, tier\_geburtsdatum, ankunftsdatum, abgangsdatum, \fk{tierart\_id}, \fk{gehege\_id}}
+\relation{Besucher}{\pk{besucher\_id}, besucher\_vorname, besucher\_nachname, besucher\_email, besucher\_telefon, besucher\_geburtsdatum, besucher\_foto\_pfad}
+\relation{Ticketart}{\pk{ticketart\_id}, ticketart\_titel, ticketart\_preis, gueltigkeit, min\_personen, nachweis\_art}
+\relation{Ticket}{\pk{ticket\_id}, kaufart, kaufdatum, gueltig\_ab, gueltig\_bis, anzahl\_personen, bezahlter\_preis, \fk{ticketart\_id}, \fk{besucher\_id}, \fk{verkaeufer\_id}}
+\relation{Mitarbeiter}{\pk{mitarbeiter\_id}, mitarbeiter\_vorname, mitarbeiter\_nachname, mitarbeiter\_geschlecht, mitarbeiter\_geburtsdatum, mitarbeiter\_strasse, mitarbeiter\_plz, mitarbeiter\_ort, mitarbeiter\_email, mitarbeiter\_telefon, mitarbeiter\_foto\_pfad, rolle, stundenlohn, eintrittsdatum, ueberstunden\_zuschlag, stundenzahl\_woche}
+\relation{Schicht}{\pk{schicht\_id}, schicht\_datum, schicht\_start, schicht\_ende, schicht\_mehrarbeit, \fk{mitarbeiter\_id}, \fk{anlage\_id}}
+\relation{Artikel}{\pk{artikel\_id}, artikel\_name, artikel\_kategorie, artikel\_einheit, artikel\_preis}
+\relation{Bestellung}{\pk{bestellung\_id}, lieferant, datum\_aufgeben, datum\_lieferung, bestellung\_status, \fk{mitarbeiter\_id}, \fk{anlage\_id}}
+\relation{Bestellposten}{\pkfk{bestellung\_id}, \pkfk{artikel\_id}, bestellmenge, stueckpreis}

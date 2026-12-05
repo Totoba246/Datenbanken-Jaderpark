@@ -1,4 +1,4 @@
-CREATE VIEW personalkosten_august_2026 AS
+CREATE OR REPLACE VIEW personalkosten_august_2026 AS
 SELECT m.mitarbeiter_id,
        m.mitarbeiter_vorname,
        m.mitarbeiter_nachname,

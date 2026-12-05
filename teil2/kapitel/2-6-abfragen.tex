@@ -1,7 +1,7 @@
 \section{Abfragen}
 \label{sec:abfragen}
 
-Die Abfragen setzen die Anfragen A1 bis A10 aus Kapitel~1.5 von Teil~1 um.
+Die Abfragen setzen die Anfragen A1 bis A10 aus Kapitel~1.5 von Teil~1 um und sind für \textbf{\RDBMS} geschrieben.
 
 \subsection*{Vorbemerkungen}
 \begin{itemize}
@@ -92,10 +92,9 @@ Arbeitsverhältnisse laut Geschäftsregel stets zum Monatsersten beginnen, ist k
 anteilige Berechnung nötig. \emph{Vereinfachung:} Unbezahlte Abwesenheiten und
 Austritte werden im Modell nicht abgebildet.
 
-Die Berechnung je Mitarbeiter wird als View gespeichert, damit sie wiederverwendet werden kann. Die erste Abfrage gibt die Kosten je Mitarbeiter aus, die zweite summiert darüber die Gesamtkosten
+Die Berechnung je Mitarbeiter wird als View gespeichert, damit sie wiederverwendet werden kann. Die erste Abfrage gibt die Kosten je Mitarbeiter aus, die zweite summiert darüber die Gesamtkosten.
 
-\emph{Ergebnis:} Fünf Mitarbeiter, darunter die Kassiererin ohne Schicht, mit
-Personalkosten zwischen 1.368,28\,€ und 3.644,14\,€.}
+\emph{Ergebnis:} Fünf Mitarbeiter, darunter die Kassiererin ohne Schicht, mit Personalkosten zwischen 1.368,28,€ und 3.644,14,€, insgesamt 12.266,32,€.}
 
 \abfrage{05}{Offene Bestellungen}{%
 Die Abfrage listet alle Bestellungen mit dem Status \enquote{offen} auf, jeweils mit

@@ -72,17 +72,17 @@ INSERT INTO besucher (besucher_id, besucher_vorname, besucher_nachname, besucher
   (5, 'Marie', 'Lüken', 'marie.lueken@example.de', '+49 4451 55555', '2001-04-08', 'fotos/b5.jpg');
 
 INSERT INTO ticketart (ticketart_id, ticketart_titel, ticketart_preis, gueltigkeit, min_personen, nachweis_art) VALUES
-  (1, 'Tageskarte Erwachsene', 32.50, 'Tag', 1, 'keiner'),
-  (2, 'Tageskarte Kind', 28.50, 'Tag', 1, 'keiner'),
+  (1, 'Tageskarte Erwachsene', 32.50, 'Tag', 1, NULL),
+  (2, 'Tageskarte Kind', 28.50, 'Tag', 1, NULL),
   (3, 'Tageskarte Schwerbehinderte', 26.00, 'Tag', 1, 'Schwerbehindertenausweis'),
-  (4, 'Gruppenkarte', 27.00, 'Tag', 20, 'keiner'),
-  (5, 'Saisonkarte', 104.00, 'Saison', 1, 'keiner');
+  (4, 'Gruppenkarte', 27.00, 'Tag', 20, NULL),
+  (5, 'Saisonkarte', 104.00, 'Saison', 1, NULL);
 
 INSERT INTO mitarbeiter (mitarbeiter_id, mitarbeiter_vorname, mitarbeiter_nachname, mitarbeiter_geschlecht, mitarbeiter_geburtsdatum, mitarbeiter_strasse, mitarbeiter_plz, mitarbeiter_ort, mitarbeiter_email, mitarbeiter_telefon, mitarbeiter_foto_pfad, rolle, stundenlohn, eintrittsdatum, ueberstunden_zuschlag, stundenzahl_woche) VALUES
-  (1, 'Max', 'Mustermann', 'm', '1988-03-12', 'Am Deich 3', '26349', 'Jade', 'j.hinrichs@example.de', NULL, 'fotos/m1.jpg', 'Tierpflege', 17.40, '2014-04-01', 25.00, 39.0),
-  (2, 'Lena', 'Gerdes', 'w', '1996-10-05', 'Lindenstraße 17', '26316', 'Varel', 'l.gerdes@example.de', '+49 4451 12345', 'fotos/m2.jpg', 'Tierpflege', 15.80, '2021-03-15', 25.00, 20.0),
+  (1, 'Max', 'Mustermann', 'm', '1988-03-12', 'Am Deich 3', '26349', 'Jade', 'm.mustermann@example.de', NULL, 'fotos/m1.jpg', 'Tierpflege', 17.40, '2014-04-01', 25.00, 39.0),
+  (2, 'Lena', 'Gerdes', 'w', '1996-10-05', 'Lindenstraße 17', '26316', 'Varel', 'l.gerdes@example.de', '+49 4451 12345', 'fotos/m2.jpg', 'Tierpflege', 15.80, '2021-03-01', 25.00, 20.0),
   (3, 'Tobias', 'Janßen', 'm', '1979-06-28', 'Moorweg 8', '26349', 'Jade', 't.janssen@example.de', NULL, 'fotos/m3.jpg', 'Technik', 21.50, '2009-02-01', 25.00, 39.0),
-  (4, 'Sabine', 'Oltmanns', 'w', '1970-01-19', 'Hauptstraße 44', '26180', 'Rastede', 's.oltmanns@example.de', '+49 4402 7777', NULL, 'Kasse', 14.50, '2018-03-20', 25.00, 30.0),
+  (4, 'Sabine', 'Oltmanns', 'w', '1970-01-19', 'Hauptstraße 44', '26180', 'Rastede', 's.oltmanns@example.de', '+49 4402 7777', NULL, 'Kasse', 14.50, '2018-03-01', 25.00, 30.0),
   (5, 'Mehmet', 'Kaya', 'm', '2000-12-02', 'Bahnhofstraße 2', '26316', 'Varel', 'm.kaya@example.de', NULL, NULL, 'Gastronomie', 14.20, '2023-04-01', 25.00, 39.0);
 
 INSERT INTO ticket (ticket_id, kaufart, kaufdatum, gueltig_ab, gueltig_bis, anzahl_personen, bezahlter_preis, ticketart_id, besucher_id, verkaeufer_id) VALUES
@@ -93,7 +93,7 @@ INSERT INTO ticket (ticket_id, kaufart, kaufdatum, gueltig_ab, gueltig_bis, anza
   (5, 'Kasse', '2026-06-20', '2026-06-20', '2026-12-31', 1, 104.00, 5, 5, 4),
   (6, 'Kasse', '2026-08-14', '2026-08-14', '2026-08-14', 2, 65.00, 1, NULL, 4),
   (7, 'Kasse', '2026-08-14', '2026-08-14', '2026-08-14', 1, 26.00, 3, NULL, 4),
-  (8, 'Kasse', '2026-09-03', '2026-09-03', '2026-09-03', 22, 594.00, 4, NULL, 4);
+  (8, 'Kasse', '2026-09-03', '2026-09-03', '2026-09-03', 22, 594.00, 4, NULL, 4),
   (9, 'Kasse', '2026-04-11', '2026-04-11', '2026-12-31', 1, 104.00, 5, 4, 4);
 
 INSERT INTO schicht (schicht_id, schicht_datum, schicht_start, schicht_ende, mehrarbeit_min, mitarbeiter_id, anlage_id) VALUES
