@@ -17,11 +17,11 @@ INSERT INTO anlage (anlage_id, anlage_bezeichnung, anlage_typ, anlage_status, da
   (103, 'Südamerika-Anlage', 'Gehege', 'geöffnet', '2022-05-01', 4),
   (104, 'Katta-Anlage', 'Gehege', 'geöffnet', NULL, 1),
   (105, 'Streichelzoo', 'Gehege', 'geöffnet', NULL, 5),
-  (201, 'Ziegelblitz', 'Fahrgeschaeft', 'geöffnet', NULL, 5),
-  (202, 'Torfschleuder', 'Fahrgeschaeft', 'geöffnet', '2026-07-01', 4),
-  (203, 'Okavango River', 'Fahrgeschaeft', 'geöffnet', NULL, 1),
-  (204, 'Holzwurm-Achterbahn', 'Fahrgeschaeft', 'geöffnet', NULL, 3),
-  (205, 'Kanufahrt', 'Fahrgeschaeft', 'geschlossen', NULL, 4),
+  (201, 'Ziegelblitz', 'Fahrgeschäft', 'geöffnet', NULL, 5),
+  (202, 'Torfschleuder', 'Fahrgeschäft', 'geöffnet', '2026-07-01', 4),
+  (203, 'Okavango River', 'Fahrgeschäft', 'geöffnet', NULL, 1),
+  (204, 'Holzwurm-Achterbahn', 'Fahrgeschäft', 'geöffnet', NULL, 3),
+  (205, 'Kanufahrt', 'Fahrgeschäft', 'geschlossen', NULL, 4),
   (301, 'Flamingo-Oase', 'Gastronomie', 'geöffnet', NULL, 1),
   (302, 'Lindencafe', 'Gastronomie', 'geöffnet', NULL, 1),
   (303, 'Sally''s Futterstall', 'Gastronomie', 'geöffnet', NULL, 5),
@@ -86,15 +86,15 @@ INSERT INTO mitarbeiter (mitarbeiter_id, mitarbeiter_vorname, mitarbeiter_nachna
   (5, 'Mehmet', 'Kaya', 'm', '2000-12-02', 'Bahnhofstraße 2', '26316', 'Varel', 'm.kaya@example.de', NULL, NULL, 'Gastronomie', 14.20, '2023-04-01', 25.00, 39.0);
 
 INSERT INTO ticket (ticket_id, kaufart, kaufdatum, gueltig_ab, gueltig_bis, anzahl_personen, bezahlter_preis, ticketart_id, besucher_id, verkaeufer_id) VALUES
-  (1, 'Online', '2026-03-15', '2026-03-28', '2026-12-31', 1, 104.00, 5, 1, NULL),
-  (2, 'Kasse', '2026-04-04', '2026-04-04', '2026-12-31', 1, 104.00, 5, 2, 4),
-  (3, 'Online', '2026-05-10', '2026-05-10', '2026-12-31', 1, 104.00, 5, 3, NULL),
-  (4, 'Online', '2026-11-27', '2027-01-01', '2027-12-31', 1, 89.00, 5, 4, NULL),
-  (5, 'Kasse', '2026-06-20', '2026-06-20', '2026-12-31', 1, 104.00, 5, 5, 4),
+  (1, 'Online', '2026-03-15', '2026-03-28', '2026-11-01', 1, 104.00, 5, 1, NULL),
+  (2, 'Kasse', '2026-04-04', '2026-04-04', '2026-11-01', 1, 104.00, 5, 2, 4),
+  (3, 'Online', '2026-05-10', '2026-05-10', '2026-11-01', 1, 104.00, 5, 3, NULL),
+  (4, 'Online', '2026-11-27', '2027-03-27', '2027-11-07', 1, 89.00, 5, 4, NULL),
+  (5, 'Kasse', '2026-06-20', '2026-06-20', '2026-11-01', 1, 104.00, 5, 5, 4),
   (6, 'Kasse', '2026-08-14', '2026-08-14', '2026-08-14', 2, 65.00, 1, NULL, 4),
   (7, 'Kasse', '2026-08-14', '2026-08-14', '2026-08-14', 1, 26.00, 3, NULL, 4),
   (8, 'Kasse', '2026-09-03', '2026-09-03', '2026-09-03', 22, 594.00, 4, NULL, 4),
-  (9, 'Kasse', '2026-04-11', '2026-04-11', '2026-12-31', 1, 104.00, 5, 4, 4);
+  (9, 'Kasse', '2026-04-11', '2026-04-11', '2026-11-01', 1, 104.00, 5, 4, 4);
 
 INSERT INTO schicht (schicht_id, schicht_datum, schicht_start, schicht_ende, mehrarbeit_min, mitarbeiter_id, anlage_id) VALUES
   (1, '2026-08-14', '09:00', '17:00', 30, 3, 201),

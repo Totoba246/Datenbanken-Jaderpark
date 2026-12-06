@@ -12,8 +12,6 @@
 % Verfahrensrichtlinien, Integritätsregeln.
 % Umfang: 12 bis 15 Entitätstypen!
 
-\subsection{Beschreibung}
-
 Der Jaderpark ist in verschiedene \entity{Themenwelten} aufgeteilt, z.\,B. \enquote{Grizzly Adventures}, \enquote{Löwenpalast} oder \enquote{Okavango-Delta} \parencite{jaderparkattraktionen}. Jede \entity{Anlage}, das ist entweder ein \entity{Gehege}, \entity{Fahrgeschäft} oder eine \entity{Gastronomie},
 liegt in genau einer der Themenwelten, während diese mehrere Anlagen umfassen können. Der Park hält verschiedene \entity{Tierarten} mit beliebig vielen \entity{Tieren},
 die jeweils in genau einem Gehege unterkommen. Ein Gehege kann allerdings mehrere Tiere umfassen.
@@ -25,7 +23,7 @@ Eine \entity{Bestellung} bezeichnet einen Einkauf des Parks (z.\,B. Futter, Mate
 Komplexität von Lieferantendaten und -statistiken abzugrenzen. Eine Bestellung kann beliebig viele \entity{Artikel} mit jeweils Menge und Stückpreis enthalten und Artikel können in beliebig vielen Bestellungen auftauchen.
 Eine Bestellung ist genau einer Anlage und genau einem Mitarbeiter zugeordnet.
 
-\subsection{Geschäftsregeln}
+\subsection*{Geschäftsregeln}
 \begin{itemize}[itemsep=1pt,parsep=0pt,topsep=2pt]
   \item Jede Anlage liegt in genau einer Themenwelt, jede Themenwelt hat mindestens eine Anlage.
   \item Ein Ticket gilt für den ganzen Park, nicht für einzelne Parkteile \parencite{jaderparkfaq}.
@@ -35,9 +33,19 @@ Eine Bestellung ist genau einer Anlage und genau einem Mitarbeiter zugeordnet.
   \item Ein Ticket wird von höchstens einem Mitarbeiter verkauft, bei Online-Tickets entfällt der Verkäufer.
   \item Jede Schicht gehört zu genau einem Mitarbeiter und genau einer Anlage.
   \item Jede Bestellung gehört zu einem Mitarbeiter und einer Anlage und enthält mindestens einen Artikel.
+  \item Arbeitsverhältnisse beginnen stets zum Ersten eines Monats.
+  \item Mitarbeiter werden nach ihrer vertraglichen Wochenarbeitszeit bezahlt, unabhängig von den geplanten Schichten (auch bei Urlaub und Krankheit). Für einen Monat wird mit 4,33 Wochen gerechnet.
+  \item Beginn und Ende einer Schicht sind die geplanten Zeiten. Darüber hinaus geleistete Arbeitszeit wird als Mehrarbeit in Minuten erfasst und mit dem individuellen Überstundenzuschlag des Mitarbeiters vergütet.
+  \item Eine Schicht beginnt und endet am selben Kalendertag.
+  \item Eine Saison umfasst den Zeitraum, in dem der Park geöffnet ist (etwa März bis November), und liegt damit stets innerhalb eines Kalenderjahres \parencite{jaderparkoeffnung}. Beginn und Ende legt der Park jedes Jahr neu fest. Saisonkarten gelten bis zum Ende der Saison und können vorab für die folgende Saison gekauft werden. Tageskarten gelten an genau einem Tag.
+  \item Ist für eine Ticketart ein Nachweis erforderlich (z.\,B. Schwerbehindertenausweis), wird dieser beim Einlass vorgezeigt und nicht gespeichert.
+  \item Der bezahlte Preis eines Tickets und der Stückpreis eines bestellten Artikels werden zum Zeitpunkt des Kaufs festgehalten und können durch Rabatte oder spätere Preisänderungen vom aktuellen Listenpreis abweichen.
+  \item Stornierte Bestellungen fließen nicht in die Kosten ein.
+  \item Ein Tier gilt ab seinem Ankunftsdatum als Zugang, bei Geburt im Park ist dies das Geburtsdatum. Mit einem Abgangsdatum (Tod oder Abgabe) gehört es nicht mehr zum Bestand.
+  \item Die Mindestfläche einer Tierart gilt pro Tier. Die Fläche eines Geheges muss mindestens der Summe der Mindestflächen aller darin lebenden Tiere entsprechen.
 \end{itemize}
 
-\subsection{Integritätsregeln und betriebliche Vorgaben}
+\subsection*{Integritätsregeln und betriebliche Vorgaben}
 Damit keine widersprüchlichen Daten auftreten, gelten folgende Regeln und Vorgaben:
 \begin{itemize}[itemsep=1pt,parsep=0pt,topsep=2pt]
   \item Preise sind nicht negativ, die Menge eines bestellten Artikels ist größer als 0.
@@ -48,9 +56,20 @@ Damit keine widersprüchlichen Daten auftreten, gelten folgende Regeln und Vorga
   \item Fahrgeschäfte werden in der Regel jährlich geprüft \parencite{tuevnord2016risk}, feststehende Achterbahnen laut VDFU mindestens einmal pro Jahr durch eine unabhängige Stelle \parencite{dpa2022achterbahn}.
   \item Der Tierbestand wird in einem stets aktuellen Register geführt \parencite{bnatschg42}.
   \item Die Arbeitszeit wird erfasst \parencite{bag2022zeit}, bei Minijobs und in der Gastronomie mit Beginn, Ende und Dauer \parencite{milog17, schwarzarbg2a}.
+  \item Die Anzahl der Personen auf einem Ticket ist mindestens so groß wie die Mindestpersonenzahl der Ticketart.
+  \item Eine Bestellung hat genau dann ein Lieferdatum, wenn sie geliefert wurde.
+  \item Die nächste Prüfung eines Fahrgeschäfts ist zwölf Monate nach der letzten Prüfung fällig.
 \end{itemize}
 
-\subsection{Übersicht der Entitätstypen}
+\subsection*{Abgrenzungen und Vereinfachungen}
+Um den Umfang des UoD zu begrenzen, gelten folgende Vereinfachungen:
+\begin{itemize}[itemsep=1pt,parsep=0pt,topsep=2pt]
+  \item Die Besetzung einer Anlage wird je Tag betrachtet. Ob die eingeteilten Mitarbeiter gleichzeitig anwesend sind, wird nicht geprüft.
+  \item Schichten finden nur an Anlagen statt. Tätigkeiten ohne Anlagenbezug (z.\,B. an der Kasse oder in der Verwaltung) werden nicht über Schichten abgebildet. Die Arbeitszeit dieser Mitarbeiter wird außerhalb der Datenbank erfasst.
+  \item Abwesenheiten wie Urlaub, Krankheit oder unbezahlte Freistellung sowie Austritte von Mitarbeitern werden nicht abgebildet.
+\end{itemize}
+
+\subsection*{Übersicht der Entitätstypen}
 {\small
 \begin{xltabular}{\textwidth}{@{}r l X@{}}
   \toprule

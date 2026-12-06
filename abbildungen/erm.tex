@@ -1,0 +1,109 @@
+% =====================================================================
+%  ERM des UoD (Kapitel 1.6) in [min:max]-Notation
+%  Die Angabe [min:max] steht an der Kante neben der Entität, die sie
+%  beschreibt: Sie gibt an, an wie vielen Beziehungen dieses Typs eine
+%  Entität mindestens und höchstens beteiligt ist.
+%  Benötigt: \usetikzlibrary{shapes.geometric}
+% =====================================================================
+\begin{tikzpicture}[
+    entity/.style = {draw, thick, rectangle, minimum width=2.7cm, minimum height=0.9cm},
+    rel/.style    = {draw, diamond, aspect=2.2, inner sep=1pt, minimum height=1.05cm, font=\small},
+    attrs/.style  = {draw, rounded corners=7pt, font=\small, align=center, text width=2.9cm,
+                     inner sep=3pt, fill=white},
+    isa/.style    = {draw, regular polygon, regular polygon sides=3, inner sep=0.3pt, font=\small},
+    card/.style   = {font=\small, inner sep=2pt},
+  ]
+
+  % ---------- Entitäten ----------
+  \node[entity] (tw)    at (6,24.4)     {Themenwelt};
+  \node[entity] (anl)   at (6,19.6)   {Anlage};
+  \node[entity] (geh)   at (2.4,15.2) {Gehege};
+  \node[entity] (fahr)  at (6,15.2)   {Fahrgeschäft};
+  \node[entity] (gas)   at (9.6,15.2) {Gastronomie};
+  \node[entity] (tier)  at (2.4,10.2)  {Tier};
+  \node[entity] (ta)    at (9.6,10.2)  {Tierart};
+  \node[entity] (best)  at (13.6,19.6){Bestellung};
+  \node[entity] (art)   at (13.6,24.4)  {Artikel};
+  \node[entity] (sch)   at (13.6,17.4){Schicht};
+  \node[entity] (ma)    at (13.6,13){Mitarbeiter};
+  \node[entity] (tick)  at (13.6,8.2) {Ticket};
+  \node[entity] (tka)   at (6,8.2) {Ticketart};
+  \node[entity] (bes)   at (13.6,3.4) {Besucher};
+
+  % ---------- Beziehungen ----------
+  \node[rel] (liegt)    at (6,22)    {Anl\_TW};
+  \node[rel] (lebt)     at (2.4,12.7)   {Tier\_Geh};
+  \node[rel] (gehz)     at (6,10.2)     {Tier\_TA};
+  \node[rel] (fuer)     at (9.8,19.6)  {Best\_Anl};
+  \node[rel] (enth)     at (13.6,22) {Best\_Art};
+  \node[rel] (an)       at (9.8,17.4)  {Sch\_Anl};
+  \node[rel] (leist)    at (13.6,15.2) {Sch\_MA};
+  \node[rel] (bestellt) at (17.4,16.3) {Best\_MA};
+  \node[rel] (verk)     at (13.6,10.6) {Ticket\_MA};
+  \node[rel] (hat)      at (9.8,8.2)  {Ticket\_TA};
+  \node[rel] (besitzt)  at (13.6,5.8)  {Ticket\_Bes};
+
+  % ---------- Generalisierung ----------
+  \node[isa] (isa) at (6,17.4) {ist-ein};
+  \draw[thick] (anl) -- (isa.north);
+  \draw (isa.south west) -- (geh.north);
+  \draw (isa.south)      -- (fahr.north);
+  \draw (isa.south east) -- (gas.north);
+
+  % ---------- Kanten mit [min:max] (Angabe jeweils neben ihrer Entität) ----------
+  % \draw (Entität) -- node[...] {[min:max]} (Beziehung)
+  \draw (anl)  -- node[card, pos=.25, right] {[1:1]} (liegt);
+  \draw (tw)   -- node[card, pos=.25, right] {[1:N]} (liegt);
+
+  \draw (tier) -- node[card, pos=.25, left]  {[1:1]} (lebt);
+  \draw (geh)  -- node[card, pos=.25, left]  {[0:N]} (lebt);
+
+  \draw (tier) -- node[card, pos=.5, above] {[1:1]} (gehz);
+  \draw (ta)   -- node[card, pos=.5, above] {[0:N]} (gehz);
+
+  \draw (best) -- node[card, pos=.5, above] {[1:1]} (fuer);
+  \draw (anl)  -- node[card, pos=.5, above] {[0:N]} (fuer);
+
+  \draw (best) -- node[card, pos=.25, right] {[1:N]} (enth);
+  \draw (art)  -- node[card, pos=.25, right] {[0:N]} (enth);
+
+  \draw (sch)  -- node[card, pos=.5, above] {[1:1]} (an);
+  \draw (anl)  -- node[card, pos=.3, above right] {[0:N]} (an);
+
+  \draw (sch)  -- node[card, pos=.25, right] {[1:1]} (leist);
+  \draw (ma)   -- node[card, pos=.25, left]  {[0:N]} (leist);
+
+  \draw (best) -- node[card, pos=.2, above right] {[1:1]} (bestellt);
+  \draw (ma)   -- node[card, pos=.3, below right] {[0:N]} (bestellt);
+
+  \draw (tick) -- node[card, pos=.25, right] {[0:1]} (verk);
+  \draw (ma)   -- node[card, pos=.25, right] {[0:N]} (verk);
+
+  \draw (tick) -- node[card, pos=.5, above] {[1:1]} (hat);
+  \draw (tka)  -- node[card, pos=.5, above] {[0:N]} (hat);
+
+  \draw (tick) -- node[card, pos=.25, right] {[0:1]} (besitzt);
+  \draw (bes)  -- node[card, pos=.25, right] {[1:N]} (besitzt);
+
+  % ---------- Attribute (Nummern laut Datenkatalog, Primärschlüssel unterstrichen) ----------
+  % Die Untertypen erben den Primärschlüssel anlage_id (Nr. 5) von Anlage.
+  \node[attrs] (a-tw)   at (2.2,24.4)  {Attribute: \underline{1}, 2, 3, 4};
+  \node[attrs] (a-anl)  at (2.2,19.6)  {Attribute: \underline{5}, 6, 7, 8, 9};
+  \node[attrs] (a-geh)  at (0.2,13.7)  {Attribute: 10, 11, 12};
+  \node[attrs] (a-fahr) at (6,13.5)    {Attribute: 13, 14, 15, 16, 17};
+  \node[attrs] (a-gas)  at (9.6,13.5)  {Attribute: 18, 19, 20, 21};
+  \node[attrs] (a-tier) at (2.4,8.4)   {Attribute: \underline{30}, 31, 32, 33, 34, 35};
+  \node[attrs] (a-ta)   at (9.6,11.8)  {Attribute: \underline{22}, 23, 24, 25, 26, 27, 28, 29};
+  \node[attrs] (a-best) at (17.2,21)   {Attribute: \underline{82}, 83, 84, 85, 86};
+  \node[attrs] (a-art)  at (17.4,24.4) {Attribute: \underline{77}, 78, 79, 80, 81};
+  \node[attrs] (a-sch)  at (11.7,18.6) {Attribute: \underline{72}, 73, 74, 75, 76};
+  \node[attrs] (a-ma)   at (17.6,13)   {Attribute: \underline{56}, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71};
+  \node[attrs] (a-tick) at (17.4,8.2)  {Attribute: \underline{49}, 50, 51, 52, 53, 54, 55};
+  \node[attrs] (a-tka)  at (6,6.5)     {Attribute: \underline{43}, 44, 45, 46, 47, 48};
+  \node[attrs] (a-bes)  at (17.4,3.4)  {Attribute: \underline{36}, 37, 38, 39, 40, 41, 42};
+  \node[attrs] (a-enth) at (10.2,23.2) {Attribute: 87, 88};
+  \foreach \e/\a in {tw/a-tw, anl/a-anl, geh/a-geh, fahr/a-fahr, gas/a-gas, tier/a-tier,
+                     ta/a-ta, best/a-best, art/a-art, sch/a-sch, ma/a-ma, tick/a-tick,
+                     tka/a-tka, bes/a-bes, enth/a-enth}
+    \draw (\e) -- (\a);
+\end{tikzpicture}

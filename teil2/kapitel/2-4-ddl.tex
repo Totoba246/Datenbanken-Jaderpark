@@ -20,8 +20,8 @@ dass jede Tabelle, auf die ein Fremdschlüssel verweist, bereits existiert.
         nur einem Gehege zugeordnet werden kann. \attr{verkaeufer\_id} referenziert
         \textsc{Mitarbeiter}.
   \item Pflichtattribute laut Datenkatalog und Fremdschlüssel aus
-        $(1,1)$-Beziehungen sind \texttt{NOT NULL}. Fremdschlüssel aus
-        $(0,1)$-Beziehungen (\attr{besucher\_id}, \attr{verkaeufer\_id} in
+        [1:1]-Beziehungen sind \texttt{NOT NULL}. Fremdschlüssel aus
+        [0:1]-Beziehungen (\attr{besucher\_id}, \attr{verkaeufer\_id} in
         \textsc{Ticket}) dürfen leer sein.
   \item Im Datenkatalog als eindeutig gekennzeichnete Attribute (z.\,B. E-Mail-Adressen,
         wissenschaftlicher Name einer Tierart) sind \texttt{UNIQUE}.

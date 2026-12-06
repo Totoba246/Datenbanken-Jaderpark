@@ -1,13 +1,12 @@
 % Zusicherungsblock: \zusicherung{Text}{Ort}
-% Erzeugt Text + Ort/Datum + Unterschriftslinie
+% Erzeugt Text + eine Zeile "Ort, Datum: ... Unterschrift:" (Platz für die Unterschrift).
+% Die minipage hält Text und Unterschriftszeile auf derselben Seite.
 \newcommand{\zusicherung}[2]{%
-  #1
+  \par\noindent
+  \begin{minipage}{\textwidth}
+    #1
 
-  \vspace{2.5cm}
-  \noindent
-  \begin{tabular}{@{}p{6cm}@{\hspace{2cm}}p{6cm}@{}}
-    \hrulefill & \hrulefill \\
-    #2, \Abgabedatum & \AutorName \\
-    Ort, Datum & Unterschrift \\
-  \end{tabular}
+    \vspace{1.5cm}
+    \noindent Ort, Datum: #2, \Abgabedatum \hfill Unterschrift: \hspace*{5cm}
+  \end{minipage}\par
 }

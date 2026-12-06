@@ -5,7 +5,7 @@
 Die Relationen aus Kapitel~\ref{sec:transformation} werden nacheinander auf die erste, zweite und dritte Normalform geprüft. Grundlage sind die funktionalen Abhängigkeiten, die sich aus dem Datenkatalog und den Geschäftsregeln (Kapitel~1.3 und~1.4) ergeben.
 
 \subsection*{Erste Normalform}
-Eine Relation ist in 1NF, wenn alle Attribute atomar sind und keine Wiederholungsgruppen vorliegen. Bereits im Datenkatalog wurden zusammengesetzte Angaben zerlegt: Namen in Vor- und Nachname, die Adresse der Mitarbeiter in Straße, Postleitzahl und Ort. Alle Attribute haben die Kardinalität~$(0,1)$ oder~$(1,1)$, mehrwertige Attribute kommen nicht vor.
+Eine Relation ist in 1NF, wenn alle Attribute atomar sind und keine Wiederholungsgruppen vorliegen. Bereits im Datenkatalog wurden zusammengesetzte Angaben zerlegt: Namen in Vor- und Nachname, die Adresse der Mitarbeiter in Straße, Postleitzahl und Ort. Alle Attribute haben die Kardinalität~[0:1] oder~[1:1], mehrwertige Attribute kommen nicht vor.
 
 Die typische Wiederholungsgruppe einer Bestellung, nämlich mehrere Positionen mit Artikel, Menge und Preis, wurde schon im ERM als $m{:}n$-Beziehung zwischen \entity{Bestellung} und \entity{Artikel} mit den Beziehungsattributen \attr{bestellmenge} und \attr{stueckpreis} modelliert. Daraus entsteht bei der Transformation direkt die eigene Relation \textsc{Bestellposten}. Alle Relationen sind damit in 1NF.
 
@@ -51,7 +51,7 @@ Eine Relation ist in 3NF, wenn sie in 2NF ist und kein Nichtschlüsselattribut t
   \bottomrule
 \end{xltabular}}
 
-Abgeleitete Werte wie die Dauer einer Schicht, die Kosten einer Bestellung oder die Überstunden werden nicht gespeichert, sondern bei Bedarf in den Abfragen berechnet (Kapitel~\ref{sec:abfragen}). Damit befinden sich alle Relationen bereits in dritter Normalform. Eine weitere Zerlegung ist nicht erforderlich.
+Abgeleitete Werte wie die Dauer einer Schicht, die Kosten einer Bestellung oder die Personalkosten werden nicht gespeichert, sondern bei Bedarf in den Abfragen berechnet (Kapitel~\ref{sec:abfragen}). Damit befinden sich alle Relationen bereits in dritter Normalform. Eine weitere Zerlegung ist nicht erforderlich.
 
 \subsection*{Relationen in dritter Normalform}
 Die Relationen entsprechen unverändert dem Ergebnis aus Kapitel~\ref{sec:transformation}:
@@ -66,7 +66,7 @@ Die Relationen entsprechen unverändert dem Ergebnis aus Kapitel~\ref{sec:transf
 \relation{Ticketart}{\pk{ticketart\_id}, ticketart\_titel, ticketart\_preis, gueltigkeit, min\_personen, nachweis\_art}
 \relation{Ticket}{\pk{ticket\_id}, kaufart, kaufdatum, gueltig\_ab, gueltig\_bis, anzahl\_personen, bezahlter\_preis, \fk{ticketart\_id}, \fk{besucher\_id}, \fk{verkaeufer\_id}}
 \relation{Mitarbeiter}{\pk{mitarbeiter\_id}, mitarbeiter\_vorname, mitarbeiter\_nachname, mitarbeiter\_geschlecht, mitarbeiter\_geburtsdatum, mitarbeiter\_strasse, mitarbeiter\_plz, mitarbeiter\_ort, mitarbeiter\_email, mitarbeiter\_telefon, mitarbeiter\_foto\_pfad, rolle, stundenlohn, eintrittsdatum, ueberstunden\_zuschlag, stundenzahl\_woche}
-\relation{Schicht}{\pk{schicht\_id}, schicht\_datum, schicht\_start, schicht\_ende, schicht\_mehrarbeit, \fk{mitarbeiter\_id}, \fk{anlage\_id}}
+\relation{Schicht}{\pk{schicht\_id}, schicht\_datum, schicht\_start, schicht\_ende, mehrarbeit\_min, \fk{mitarbeiter\_id}, \fk{anlage\_id}}
 \relation{Artikel}{\pk{artikel\_id}, artikel\_name, artikel\_kategorie, artikel\_einheit, artikel\_preis}
 \relation{Bestellung}{\pk{bestellung\_id}, lieferant, datum\_aufgeben, datum\_lieferung, bestellung\_status, \fk{mitarbeiter\_id}, \fk{anlage\_id}}
 \relation{Bestellposten}{\pkfk{bestellung\_id}, \pkfk{artikel\_id}, bestellmenge, stueckpreis}

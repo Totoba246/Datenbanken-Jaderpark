@@ -124,9 +124,10 @@ als Zugang, da ihr Ankunftsdatum dem Geburtsdatum entspricht.
 \abfrage{07}{Nicht verlängerte Saisonkarten}{%
 Die Abfrage ermittelt Besucher, die eine Saisonkarte für die Saison 2026 besaßen,
 aber noch keine für 2027 erworben haben, damit sie an die Verlängerung erinnert
-werden können. Da eine Saison laut Geschäftsregel einem Kalenderjahr entspricht,
-wird die Saison über das Gültigkeitsende der Karte bestimmt. Als Stichtag wird
-Dezember 2026 angenommen, sodass 2026 die letzte und 2027 die aktuelle Saison ist.
+werden können. Da eine Saison laut Geschäftsregel stets innerhalb eines
+Kalenderjahres liegt, wird sie über das Jahr des Gültigkeitsendes der Karte
+bestimmt. Als Stichtag wird Dezember 2026 angenommen. Die Saison 2026 ist dann
+beendet, die Saison 2027 die kommende.
 
 Dass ein Besucher \emph{keine} Karte für 2027 besitzt, wird mit
 \texttt{NOT EXISTS} geprüft: Die Unterabfrage sucht für den jeweiligen Besucher eine

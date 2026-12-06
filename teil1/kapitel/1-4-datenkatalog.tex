@@ -104,7 +104,7 @@ Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK fü
   66 & \attr{mitarbeiter\_foto\_pfad} & Foto für den Dienstausweis (Pfad) & VARCHAR(255) & optional \\ \hline
   67 & \attr{rolle} & Tätigkeitsbereich & VARCHAR(15) & \{Tierpflege, Fahrgeschäft, Gastronomie, Technik, Kasse, Verwaltung\}, nicht null \\ \hline
   68 & \attr{stundenlohn} & Bruttostundenlohn in \texteuro{} & NUMERIC(5,2) & $\geq$ gesetzl. Mindestlohn, nicht null \\ \hline
-  69 & \attr{eintrittsdatum} & Datum des Arbeitsbeginns & DATE & $\geq$ 18. Geburtstag, nicht null \\ \hline
+  69 & \attr{eintrittsdatum} & Datum des Arbeitsbeginns & DATE & $\geq$ 18. Geburtstag, stets der 1. eines Monats, nicht null \\ \hline
   70 & \attr{ueberstunden\_zuschlag} & Überstundenzuschlag in \% & NUMERIC(5,2) & $\geq 0$, nicht null \\ \hline
   71 & \attr{stundenzahl\_woche} & Wochenarbeitszeit laut Vertrag (h) & NUMERIC(4,1) & $0 < x \leq 48$, nicht null \\ \hline
   \multicolumn{5}{|l|}{\entity{Schicht}} \\* \hline

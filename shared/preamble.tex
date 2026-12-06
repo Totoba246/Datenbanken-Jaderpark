@@ -20,6 +20,8 @@
 \cfoot{\pagemark}
 \automark{section}
 \setkomafont{pageheadfoot}{\normalfont\small}
+% Kapitelnummern wie "1.1" brauchen im Inhaltsverzeichnis mehr Platz
+\RedeclareSectionCommand[tocnumwidth=2.6em]{section}
 
 \usepackage{enumitem}
 \setlist{itemsep=2pt, topsep=4pt}
@@ -38,6 +40,7 @@
 \usepackage{amssymb}
 \usepackage{pgfplots}                 % Diagramme direkt aus Zahlen (z.B. Kap. 1.1)
 \pgfplotsset{compat=1.18}
+\usetikzlibrary{shapes.geometric}  % Rauten, Ellipsen, Dreieck im ERM (Kap. 1.6)
 
 % ---------- Literatur ----------
 \usepackage[backend=biber, style=numeric, sorting=none, maxnames=3, minnames=1,
@@ -111,8 +114,8 @@
 % Relation hinschreiben:  \relation{Tier}{\pk{tier_id}, name, \fk{gehege_id}}
 \newcommand{\relation}[2]{{\noindent\raggedright\textsc{#1}\,(#2)\par}\smallskip}
 
-% Kardinalität (min,max)
-\newcommand{\minmax}[2]{$(#1,#2)$}
+% Kardinalität [min:max]
+\newcommand{\minmax}[2]{[#1:#2]}
 
 % Entitäts- und Attributnamen im Fließtext
 \newcommand{\entity}[1]{\textsf{\textbf{#1}}}
