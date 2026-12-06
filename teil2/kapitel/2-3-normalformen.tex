@@ -53,7 +53,7 @@ Eine Relation ist in 3NF, wenn sie in 2NF ist und kein Nichtschlüsselattribut t
 
 Abgeleitete Werte wie die Dauer einer Schicht, die Kosten einer Bestellung oder die Personalkosten werden nicht gespeichert, sondern bei Bedarf in den Abfragen berechnet (Kapitel~\ref{sec:abfragen}). Damit befinden sich alle Relationen bereits in dritter Normalform. Eine weitere Zerlegung ist nicht erforderlich.
 
-\subsection*{Relationen in dritter Normalform}
+\subsection{Relationen in dritter Normalform}
 Die Relationen entsprechen unverändert dem Ergebnis aus Kapitel~\ref{sec:transformation}:
 \relation{Themenwelt}{\pk{themenwelt\_id}, themenwelt\_name, themenwelt\_beschreibung, datum\_eroeffnung}
 \relation{Anlage}{\pk{anlage\_id}, anlage\_bezeichnung, anlage\_typ, anlage\_status, datum\_fertigstellung, \fk{themenwelt\_id}}
