@@ -1,30 +1,28 @@
 \section{Daten einfügen}
 \label{sec:inserts}
 
-Die folgenden Anweisungen füllen die Tabellen aus Kapitel~\ref{sec:ddl} und sind für \textbf{\RDBMS} geschrieben. Sie setzen voraus, dass zuvor das Skript aus Kapitel~\ref{sec:ddl} ausgeführt wurde. Sie setzen voraus, dass zuvor das Skript aus
-Kapitel~\ref{sec:ddl} ausgeführt wurde.
+Die folgenden Anweisungen füllen die Tabellen aus Kapitel~\ref{sec:ddl} und sind für \textbf{\RDBMS} geschrieben. Sie setzen voraus, dass zuvor das Skript aus Kapitel~\ref{sec:ddl} ausgeführt wurde.
 
 \subsection{Herkunft der Daten}
-Die Namen der Themenwelten, Anlagen, Tierarten und Mindestgröße und
-Mindestalter der Fahrgeschäfte sowie der Preis der Saisonkarte stammen von der
-Website des Jaderparks \parencite{jaderparkattraktionen, jaderparktiere,
-jaderparkpreise}.Die Tiernamen sind teilwiese ebenfalls von der Website übernommen, teilweise aber auch fiktive Daten. Alle übrigen Werte sind fiktive Testdaten: Personen, Flächen und
-Mindestflächen, Termine, die übrigen Preise, Lieferanten und die Zuordnung einiger
+Die Namen der Themenwelten, Anlagen und Tierarten, Mindestgröße und Mindestalter der
+Fahrgeschäfte sowie der Preis der Saisonkarte stammen von der Website des Jaderparks
+\parencite{jaderparkattraktionen, jaderparktiere, jaderparkpreise}. Die Namen der Tiere
+Kibibi, Swadi und Pepita stammen ebenfalls von dort, die übrigen Tiernamen sind fiktiv. Alle übrigen Werte sind fiktive Testdaten: Personen, Flächen und Mindestflächen, Termine, die übrigen Preise, Lieferanten und die Zuordnung einiger
 Anlagen zu Themenwelten. Insbesondere die Flächenangaben lassen keine Rückschlüsse
 auf die tatsächliche Tierhaltung im Jaderpark zu.
 
 \subsection{Anzahl der Tupel}
-Grundsätzlich enthält jede Tabelle fünf Tupel. Zwei Ausnahmen ergeben sich aus dem
+Grundsätzlich enthält jede Tabelle fünf Tupel. Drei Ausnahmen ergeben sich aus dem
 Modell:
 \begin{itemize}
   \item \textsc{Anlage} enthält 15 Tupel. Durch die Generalisierung gehört zu jedem
         Gehege, Fahrgeschäft und jeder Gastronomie eine eigene Anlage. Bei je fünf
         Tupeln in den drei Untertyp-Relationen ergeben sich 15 Anlagen.
-  \item \textsc{Ticket} enthält 9 Tupel. Jeder Besucher besitzt laut Modell
+  \item \textsc{Ticket} enthält neun Tupel. Jeder Besucher besitzt laut Modell
         mindestens eine Saisonkarte, bei fünf Besuchern also fünf Saisonkarten.
         Drei weitere Tickets sorgen dafür, dass auch Tageskarten, die Karte für
-        Schwerbehinderte und eine Gruppenkarte vorkommen, außerdem gibt es einen Besucher, welcher bereits eine Saisonkarte für nächstes Jahr hat.
-      \item \textsc{Tier} enthält 6 Tupel, um bei Anfrage A06, auch ein Tier das abgegangen ist zu haben.
+        Schwerbehinderte und eine Gruppenkarte vorkommen. Außerdem besitzt ein Besucher bereits eine Saisonkarte für 2027.
+      \item \textsc{Tier} enthält sechs Tupel, um bei Anfrage A6, auch ein Tier das abgegangen ist zu haben.
 \end{itemize}
 
 \subsection{Auswahl der Testdaten}

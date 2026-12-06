@@ -5,14 +5,14 @@
 % entstandenen Relationen inkl. Primär- und Fremdschlüssel auflisten
 % (BEIDE kennzeichnen!).
 
-\subsection*{Notation}
+\subsection{Notation}
 Primärschlüssel sind \pk{unterstrichen}, Fremdschlüssel sind
 \fk{kursiv und mit Pfeil} gekennzeichnet. Ist ein Attribut beides, wird es
 als \pkfk{attribut} dargestellt.
 
 
-\subsection*{Entstandene Relationen}
-\subsubsection*{Schritt 1: Elementarrelationen}
+\subsection{Entstandene Relationen}
+\subsubsection{Schritt 1: Elementarrelationen}
 % Ein Entitätstyp -> eine Relation, nur eigene Attribute, noch keine FKs
 \relation{Themenwelt}{\pk{themenwelt\_id}, themenwelt\_name, themenwelt\_beschreibung, datum\_eroeffnung}
 \relation{Anlage}{\pk{anlage\_id}, anlage\_bezeichnung, anlage\_typ, anlage\_status, datum\_fertigstellung}
@@ -29,7 +29,7 @@ als \pkfk{attribut} dargestellt.
 \relation{Artikel}{\pk{artikel\_id}, artikel\_name, artikel\_kategorie, artikel\_einheit, artikel\_preis}
 \relation{Bestellung}{\pk{bestellung\_id}, lieferant, datum\_aufgeben, datum\_lieferung, bestellung\_status}
 
-\subsubsection*{Schritt 2: Beziehungsrelationen}
+\subsubsection{Schritt 2: Beziehungsrelationen}
 % Ein Beziehungstyp -> eine Relation aus den Schlüsseln der beteiligten Entitäten
 % 1:N: Schlüssel der Seite mit max = 1; M:N: beide Schlüssel zusammen
 \relation{Anl\_TW}{\pk{anlage\_id}, themenwelt\_id}
@@ -44,7 +44,7 @@ als \pkfk{attribut} dargestellt.
 \relation{Best\_Anl}{\pk{bestellung\_id}, anlage\_id}
 \relation{Best\_Art}{\pk{bestellung\_id}, \pk{artikel\_id}, bestellmenge, stueckpreis}
 
-\subsubsection*{Schritt 3: Synthese}
+\subsubsection{Schritt 3: Synthese}
 % Relationen mit gleichem Schlüssel zusammenfassen
 \begin{itemize}
   \item \textsc{Anlage} + \textsc{Anl\_TW} $\rightarrow$ \textsc{Anlage}
@@ -60,7 +60,7 @@ Gehege, Fahrgeschaeft und Gastronomie werden nicht mit Anlage zusammengefasst, o
 
 Der Fremdschlüssel \attr{gehege\_id} in der Relation \textsc{Tier} verweist auf den Primärschlüssel \attr{anlage\_id} der Relation \textsc{Gehege}. Der Rollenname macht deutlich, dass ein Tier nur einem Gehege und keiner beliebigen Anlage zugeordnet werden kann. Ebenso verweist \attr{verkaeufer\_id} in \textsc{Ticket} auf \attr{mitarbeiter\_id} in \textsc{Mitarbeiter} und beschreibt, in welcher Rolle der Mitarbeiter am Ticket beteiligt ist.
 
-\subsection*{Ergebnis: Relationenmodell}
+\subsection{Ergebnis: Relationenmodell}
 \relation{Themenwelt}{\pk{themenwelt\_id}, themenwelt\_name, themenwelt\_beschreibung, datum\_eroeffnung}
 \relation{Anlage}{\pk{anlage\_id}, anlage\_bezeichnung, anlage\_typ, anlage\_status, datum\_fertigstellung, \fk{themenwelt\_id}}
 \relation{Gehege}{\pkfk{anlage\_id}, gehege\_flaeche, gehege\_innenbereich, gehege\_wasserbecken}

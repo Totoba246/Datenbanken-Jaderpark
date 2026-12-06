@@ -13,11 +13,13 @@
 % ---------- Layout ----------
 \usepackage[a4paper, margin=2.5cm]{geometry}
 \usepackage{scrlayer-scrpage}
+\usepackage{accsupp}
+% Kopf-/Fußzeile beim Kopieren aus dem PDF ausblenden (SQL-Listings über Seitenumbrüche)
+\newcommand{\nocopy}[1]{\BeginAccSupp{method=plain,ActualText={}}#1\EndAccSupp{}}
 \pagestyle{scrheadings}
-\clearpairofpagestyles
-\ihead{\Kurs{} – \Modul}
-\ohead{\headmark}
-\cfoot{\pagemark}
+\ihead{\nocopy{\Kurs{} – \Modul}}
+\ohead{\nocopy{\headmark}}
+\cfoot{\nocopy{\pagemark}}
 \automark{section}
 \setkomafont{pageheadfoot}{\normalfont\small}
 % Kapitelnummern wie "1.1" brauchen im Inhaltsverzeichnis mehr Platz

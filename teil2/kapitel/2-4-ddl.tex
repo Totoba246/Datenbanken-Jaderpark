@@ -2,7 +2,7 @@
 \label{sec:ddl}
 
 Die folgenden Anweisungen sind für \textbf{\RDBMS} geschrieben und legen die Tabellen der Datenbank an. Zu Beginn werden
-bestehende Tabellen entfernt, damit das Skript wiederholt ausgeführt werden kann.
+bestehende Tabellen entfernt(inklusive dem später in Kapitel \ref{sec:abfragen} angelegtem View), damit das Skript wiederholt ausgeführt werden kann.
 Gelöscht wird in umgekehrter Abhängigkeitsreihenfolge, angelegt anschließend so,
 dass jede Tabelle, auf die ein Fremdschlüssel verweist, bereits existiert.
 
@@ -54,7 +54,7 @@ Das betrifft insbesondere:
   \item Regeln über mehrere Tabellen hinweg, etwa dass nur Saisonkarten einem
         Besucher gehören, Online-Tickets keinen Verkäufer haben, der Anlagentyp zur
         Untertyp-Relation passt oder die Personenzahl eines Tickets die
-        Mindestpersonenzahl der Ticketart erreicht.
+        Mindestpersonenzahl der Ticketart erreicht. Oder Tiere, die ein Wasserbecken brauchen, nur in Gehegen mit Wasserbecken leben.
 \end{itemize}
 Eine Mindestkardinalität von~1 auf der $n$-Seite einer Beziehung (jede Themenwelt
 hat mindestens eine Anlage, jede Bestellung enthält mindestens einen Artikel) lässt
