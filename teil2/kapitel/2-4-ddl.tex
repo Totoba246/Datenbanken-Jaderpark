@@ -6,7 +6,7 @@ bestehende Tabellen entfernt, damit das Skript wiederholt ausgeführt werden kan
 Gelöscht wird in umgekehrter Abhängigkeitsreihenfolge, angelegt anschließend so,
 dass jede Tabelle, auf die ein Fremdschlüssel verweist, bereits existiert.
 
-\subsection*{Umsetzung des Relationenmodells}
+\subsection{Umsetzung des Relationenmodells}
 \begin{itemize}
   \item Die Primärschlüssel aus Kapitel~\ref{sec:normalformen} werden als
         \texttt{PRIMARY KEY} angelegt. \textsc{Bestellposten} erhält den
@@ -29,7 +29,7 @@ dass jede Tabelle, auf die ein Fremdschlüssel verweist, bereits existiert.
         ohne Mehrarbeit enden.
 \end{itemize}
 
-\subsection*{Wahl der Datentypen}
+\subsection{Wahl der Datentypen}
 \begin{itemize}
   \item Geldbeträge und Flächen sind \texttt{NUMERIC} mit fester Nachkommastellenzahl
         statt Gleitkommazahlen. So entstehen beim Rechnen keine Rundungsfehler.
@@ -42,7 +42,7 @@ dass jede Tabelle, auf die ein Fremdschlüssel verweist, bereits existiert.
         entstehen keine ungenauen Stundenbruchteile wie 0{,}33\,h.
 \end{itemize}
 
-\subsection*{Nicht in der Datenbank umgesetzte Regeln}
+\subsection{Nicht in der Datenbank umgesetzte Regeln}
 Die Wertebereiche und Integritätsregeln aus Kapitel~1.3 und~1.4 werden nicht als
 \texttt{CHECK}-Constraints angelegt, sondern von der Anwendung sichergestellt.
 Das betrifft insbesondere:

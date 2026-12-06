@@ -1,40 +1,53 @@
 \section{Überprüfung}
 \label{sec:ueberpruefung}
 
-% Aufgabe: Zusicherung, dass das ERM aus Teil 1 anhand der Kapitel aus
-% Teil 1 überprüft wurde. Falls Probleme: hier dokumentieren, korrigieren,
-% korrigiertes ERM zeigen. Dieses ist Basis für alle weiteren Schritte.
-% Mit Datum und Unterschrift.
+Das Entity-Relationship-Modell aus Kapitel~1.6 von Teil~1 bildet die Grundlage für
+alle folgenden Kapitel. Vor der Transformation wurde es daher systematisch gegen die
+Anforderungen aus den Kapiteln~1.3 bis~1.5 geprüft.
 
 \subsection*{Vorgehen bei der Prüfung}
-\todo{Wie wurde geprüft? z.B. jede Entität/Beziehung aus 1.3 im ERM gesucht,
-jedes Attribut aus 1.4 zugeordnet, jede Anfrage aus 1.5 auf Beantwortbarkeit geprüft}
+\begin{itemize}
+  \item \textbf{Vollständigkeit der Entitätstypen:} Alle 14 Entitätstypen aus der
+        Übersicht in Kapitel~1.3 sind im ERM enthalten, einschließlich der
+        Generalisierung von \entity{Anlage} in \entity{Gehege},
+        \entity{Fahrgeschäft} und \entity{Gastronomie}.
+  \item \textbf{Attribute und Schlüssel:} Jedes Attribut aus dem Datenkatalog
+        (Kapitel~1.4) ist genau einem Entitätstyp oder einer Beziehung zugeordnet.
+        Jeder Entitätstyp besitzt einen gekennzeichneten Primärschlüssel; die
+        Untertypen übernehmen den Schlüssel von \entity{Anlage}.
+  \item \textbf{Beziehungen und Kardinalitäten:} Jede Beziehung wurde mit der
+        Beschreibung und den Geschäftsregeln aus Kapitel~1.3 abgeglichen, etwa dass
+        jede Anlage in genau einer Themenwelt liegt, ein Gehege leer sein kann oder
+        nur Saisonkarten einem Besucher gehören. Die $(\min,\max)$-Angaben
+        entsprechen diesen Regeln.
+  \item \textbf{Beantwortbarkeit der Anfragen:} Für jede der zehn Anfragen aus
+        Kapitel~1.5 wurde geprüft, dass alle benötigten Daten im Modell vorhanden
+        und über Beziehungen erreichbar sind.
+  \item \textbf{Vorprüfung der Normalformen:} Das Modell enthält keine mehrwertigen
+        oder zusammengesetzten Attribute. Die Positionen einer Bestellung sind als
+        $m{:}n$-Beziehung mit Attributen modelliert.
+\end{itemize}
 
-\subsection*{Festgestellte Probleme und Korrekturen}
-\begin{tabularx}{\textwidth}{@{}r X X@{}}
-  \toprule
-  \textbf{Nr.} & \textbf{Problem} & \textbf{Korrektur} \\
-  \midrule
-  K1 & \todo{} & \todo{} \\
-  \bottomrule
-\end{tabularx}
+\subsection{Ergebnis der Prüfung}
+Am ERM selbst wurden keine Fehler festgestellt. Bei der Abstimmung zwischen beiden
+Teilen fielen einzelne Unstimmigkeiten in den Beschreibungen auf, unter anderem bei
+den Anfragen A2, A4 und A10 sowie bei den Geschäftsregeln. Diese wurden vor der Abgabe
+direkt in Teil~1 behoben. Das ERM wird daher unverändert als Grundlage für die
+Transformation in Kapitel~\ref{sec:transformation} verwendet.
 
-\subsection*{Korrigiertes ERM}
+
+
 \begin{figure}[H]
   \centering
-  \IfFileExists{../abbildungen/erm-korrigiert.pdf}{%
-    \includegraphics[width=\textwidth]{erm-korrigiert.pdf}%
-  }{%
-    \fbox{\parbox[c][6cm][c]{0.85\textwidth}{\centering Korrigiertes ERM fehlt noch\\(abbildungen/erm-korrigiert.pdf)}}%
-  }
-  \caption{Korrigiertes ERM als Grundlage für Teil 2}
-  \label{fig:erm-korrigiert}
+  \resizebox{\textwidth}{!}{\input{../abbildungen/erm}}
+  \caption{Geprüftes ERM als Grundlage für Teil 2}
+  \label{fig:erm-geprueft}
 \end{figure}
 
 \subsection*{Zusicherung}
 \zusicherung{%
   Hiermit versichere ich, dass das eingereichte ERM aus Teil~1 anhand der
-  Kapitel~1.1 bis~1.7 überprüft wurde. Die festgestellten Probleme sind oben
-  dokumentiert und wurden korrigiert; das korrigierte ERM
-  (Abbildung~\ref{fig:erm-korrigiert}) erfüllt die Anforderungen vollständig.%
-}{Ort}  % TODO Ort eintragen
+  Kapitel~1.1 bis~1.7 überprüft wurde. Es wurden keine Fehler festgestellt. Das ERM
+  (Abbildung~\ref{fig:erm-geprueft}) erfüllt die Anforderungen vollständig und
+  bildet die Grundlage für die folgenden Kapitel.%
+}{Essen}
