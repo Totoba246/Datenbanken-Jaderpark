@@ -4,7 +4,7 @@
 Die folgenden Anweisungen füllen die Tabellen aus Kapitel~\ref{sec:ddl} und sind für \textbf{\RDBMS} geschrieben. Sie setzen voraus, dass zuvor das Skript aus Kapitel~\ref{sec:ddl} ausgeführt wurde. Sie setzen voraus, dass zuvor das Skript aus
 Kapitel~\ref{sec:ddl} ausgeführt wurde.
 
-\subsection*{Herkunft der Daten}
+\subsection{Herkunft der Daten}
 Die Namen der Themenwelten, Anlagen, Tierarten und Mindestgröße und
 Mindestalter der Fahrgeschäfte sowie der Preis der Saisonkarte stammen von der
 Website des Jaderparks \parencite{jaderparkattraktionen, jaderparktiere,
@@ -13,7 +13,7 @@ Mindestflächen, Termine, die übrigen Preise, Lieferanten und die Zuordnung ein
 Anlagen zu Themenwelten. Insbesondere die Flächenangaben lassen keine Rückschlüsse
 auf die tatsächliche Tierhaltung im Jaderpark zu.
 
-\subsection*{Anzahl der Tupel}
+\subsection{Anzahl der Tupel}
 Grundsätzlich enthält jede Tabelle fünf Tupel. Zwei Ausnahmen ergeben sich aus dem
 Modell:
 \begin{itemize}
@@ -23,11 +23,11 @@ Modell:
   \item \textsc{Ticket} enthält 9 Tupel. Jeder Besucher besitzt laut Modell
         mindestens eine Saisonkarte, bei fünf Besuchern also fünf Saisonkarten.
         Drei weitere Tickets sorgen dafür, dass auch Tageskarten, die Karte für
-        Schwerbehinderte und eine Gruppenkarte vorkommen, außerdem gitb es einen Besucher, welcher bereits eine Saisonkarte für nächstes Jahr hat.
+        Schwerbehinderte und eine Gruppenkarte vorkommen, außerdem gibt es einen Besucher, welcher bereits eine Saisonkarte für nächstes Jahr hat.
       \item \textsc{Tier} enthält 6 Tupel, um bei Anfrage A06, auch ein Tier das abgegangen ist zu haben.
 \end{itemize}
 
-\subsection*{Auswahl der Testdaten}
+\subsection{Auswahl der Testdaten}
 Die Testdaten sind so gewählt, dass die Abfragen aus Kapitel~\ref{sec:abfragen}
 aussagekräftige Ergebnisse liefern:
 \begin{itemize}
@@ -47,7 +47,7 @@ aussagekräftige Ergebnisse liefern:
   % TODO: Punkte für A5 bis A10 ergänzen
 \end{itemize}
 
-\subsection*{Hinweise zur Schreibweise}
+\subsection{Hinweise zur Schreibweise}
 \begin{itemize}
   \item Je Tabelle werden alle Tupel in einer \texttt{INSERT}-Anweisung mit
         mehreren Wertelisten eingefügt.
