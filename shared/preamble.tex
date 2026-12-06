@@ -17,7 +17,8 @@
 % Kopf-/Fußzeile beim Kopieren aus dem PDF ausblenden (SQL-Listings über Seitenumbrüche)
 \newcommand{\nocopy}[1]{\BeginAccSupp{method=plain,ActualText={}}#1\EndAccSupp{}}
 \pagestyle{scrheadings}
-\ihead{\nocopy{\Kurs{} – \Modul}}
+\clearpairofpagestyles
+\ihead{\nocopy{\Kurs}}
 \ohead{\nocopy{\headmark}}
 \cfoot{\nocopy{\pagemark}}
 \automark{section}
