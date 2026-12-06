@@ -16,57 +16,59 @@ Der Jaderpark ist in verschiedene \entity{Themenwelten} aufgeteilt, z.\,B. \enqu
 liegt in genau einer der Themenwelten, während diese mehrere Anlagen umfassen können. Der Park hält verschiedene \entity{Tierarten} mit beliebig vielen \entity{Tieren},
 die jeweils in genau einem Gehege unterkommen. Ein Gehege kann allerdings mehrere Tiere umfassen.
 Tickets für den Park werden in verschiedene \entity{Ticketarten} aufgeteilt, wobei jedem verkauften \entity{Ticket} genau eine Ticketart zugeordnet ist.
-Ein Ticket gehört höchstens einem \entity{Besucher}, da nur die Saisonkarte personengebunden ist \parencite{jaderparkfaq}.
-Verkauft wird ein Ticket an der Kasse von höchstens einem Mitarbeiter, Online-Tickets haben keinen Verkäufer \parencite{jaderparkpreise}.
+Ein Ticket gehört höchstens einem \entity{Besucher}, da nur die Saisonkarte personengebunden ist \parencite{jaderparksaisonkarten}.
+Ein Ticket an der Kasse wird von genau einem Mitarbeiter verkauft, Online-Tickets haben keinen Verkäufer.
 Mehrere \entity{Mitarbeiter} können an mehreren Anlagen eingeteilt sein, was über die \entity{Schicht} mit Zeitraum und Anlage geregelt wird.
-Eine \entity{Bestellung} bezeichnet einen Einkauf des Parks (z.\,B. Futter, Material etc.) und trägt den Lieferanten als Attribut, um das UoD bewusst von der
-Komplexität von Lieferantendaten und -statistiken abzugrenzen. Eine Bestellung kann beliebig viele \entity{Artikel} mit jeweils Menge und Stückpreis enthalten und Artikel können in beliebig vielen Bestellungen auftauchen.
+Eine \entity{Bestellung} bezeichnet einen Einkauf des Parks (z.\,B. Futter oder Material) und trägt den Lieferanten als Attribut, um das UoD bewusst von der
+Komplexität von Lieferantendaten und -statistiken abzugrenzen. Eine Bestellung enthält mindestens einen, aber beliebig viele \entity{Artikel} mit jeweils Menge und Stückpreis, und Artikel können in beliebig vielen Bestellungen auftauchen.
 Eine Bestellung ist genau einer Anlage und genau einem Mitarbeiter zugeordnet.
 
 \subsection*{Geschäftsregeln}
 \begin{itemize}[itemsep=1pt,parsep=0pt,topsep=2pt]
   \item Jede Anlage liegt in genau einer Themenwelt, jede Themenwelt hat mindestens eine Anlage.
-  \item Ein Ticket gilt für den ganzen Park, nicht für einzelne Parkteile \parencite{jaderparkfaq}.
-  \item Ein Gehege kann leer sein \parencite{jaderparkfaq}, mehrere Tiere und mehrere Arten beherbergen.
-  \item Nur die Saisonkarte ist personengebunden: Sie gehört genau einem Besucher und gilt für genau eine Saison \parencite{jaderparkfaq, jaderparkpreise}, alle anderen Tickets haben keinen Besucher.
-  \item Jedem Mitarbeiter ist eine Rolle zugeteilt (Tierpfleger, Fahrgeschäftsbetreuer etc.) \parencite{jaderparkjobs}.
-  \item Ein Ticket wird von höchstens einem Mitarbeiter verkauft, bei Online-Tickets entfällt der Verkäufer.
-  \item Jede Schicht gehört zu genau einem Mitarbeiter und genau einer Anlage.
-  \item Jede Bestellung gehört zu einem Mitarbeiter und einer Anlage und enthält mindestens einen Artikel.
-  \item Arbeitsverhältnisse beginnen stets zum Ersten eines Monats.
-  \item Mitarbeiter werden nach ihrer vertraglichen Wochenarbeitszeit bezahlt, unabhängig von den geplanten Schichten (auch bei Urlaub und Krankheit). Für einen Monat wird mit 4,33 Wochen gerechnet.
-  \item Beginn und Ende einer Schicht sind die geplanten Zeiten. Darüber hinaus geleistete Arbeitszeit wird als Mehrarbeit in Minuten erfasst und mit dem individuellen Überstundenzuschlag des Mitarbeiters vergütet.
-  \item Eine Schicht beginnt und endet am selben Kalendertag.
-  \item Eine Saison umfasst den Zeitraum, in dem der Park geöffnet ist (etwa März bis November), und liegt damit stets innerhalb eines Kalenderjahres \parencite{jaderparkoeffnung}. Beginn und Ende legt der Park jedes Jahr neu fest. Saisonkarten gelten bis zum Ende der Saison und können vorab für die folgende Saison gekauft werden. Tageskarten gelten an genau einem Tag.
-  \item Ist für eine Ticketart ein Nachweis erforderlich (z.\,B. Schwerbehindertenausweis), wird dieser beim Einlass vorgezeigt und nicht gespeichert.
-  \item Der bezahlte Preis eines Tickets und der Stückpreis eines bestellten Artikels werden zum Zeitpunkt des Kaufs festgehalten und können durch Rabatte oder spätere Preisänderungen vom aktuellen Listenpreis abweichen.
-  \item Stornierte Bestellungen fließen nicht in die Kosten ein.
-  \item Ein Tier gilt ab seinem Ankunftsdatum als Zugang, bei Geburt im Park ist dies das Geburtsdatum. Mit einem Abgangsdatum (Tod oder Abgabe) gehört es nicht mehr zum Bestand.
-  \item Die Mindestfläche einer Tierart gilt pro Tier. Die Fläche eines Geheges muss mindestens der Summe der Mindestflächen aller darin lebenden Tiere entsprechen.
+  \item Ein Ticket gilt für den ganzen Park \parencite{jaderparkfaq}.
+  \item Ein Gehege kann leer sein \parencite{jaderparkfaq} oder mehrere Tiere u.\,U. verschiedener Arten enthalten.
+  \item Nur die Saisonkarte ist personengebunden und gilt für genau eine Saison \parencite{jaderparkpreise, jaderparksaisonkarten}.
+  \item Jeder Mitarbeiter hat eine Rolle, z.\,B. Tierpflege \parencite{jaderparkstelle2025}.
+  \item Eine Schicht gehört zu genau einem Mitarbeiter und einer Anlage und liegt an einem Kalendertag.
+  \item Jede Bestellung enthält mindestens einen Artikel.
+  \item Arbeitsverhältnisse beginnen immer zum Monatsersten.
+  \item Das Gehalt richtet sich nach der vertraglichen Wochenarbeitszeit, ein Monat wird mit 4,33 Wochen gerechnet.
+  \item Mehrarbeit wird erfasst und mit dem Überstundenzuschlag vergütet.
+  \item Eine Saison liegt in einem Kalenderjahr \parencite{jaderparkoeffnung}. Saisonkarten gibt es auch vorab für die Folgesaison \parencite{jaderparksaisonkarten}, Tageskarten gelten für einen Tag.
+  \item Nachweise (z.\,B. Schwerbehindertenausweis) werden beim Einlass vorgezeigt und nicht gespeichert.
+  \item Ticket- und Artikelpreise werden zum Kaufzeitpunkt gespeichert.
+  \item Stornierte Bestellungen zählen nicht zu den Kosten.
+  \item Ein Tier zählt ab Ankunft bzw.\ Geburt bis zu seinem Abgang (Tod oder Abgabe) zum Bestand.
+  \item Ein Gehege soll mindestens so groß sein wie die Summe der Mindestflächen seiner Tiere.
 \end{itemize}
 
 \subsection*{Integritätsregeln und betriebliche Vorgaben}
 Damit keine widersprüchlichen Daten auftreten, gelten folgende Regeln und Vorgaben:
 \begin{itemize}[itemsep=1pt,parsep=0pt,topsep=2pt]
   \item Preise sind nicht negativ, die Menge eines bestellten Artikels ist größer als 0.
-  \item Die Mindestgröße eines Fahrgeschäfts liegt zwischen 75 und 140\,cm \parencite{jaderparkattraktionen}.
+  \item Die Mindestgröße eines Fahrgeschäfts (ohne Begleitperson) liegt zwischen 90 und 140\,cm \parencite{jaderparkattraktionen}.
   \item Mitarbeiter sind mindestens 18 Jahre alt \parencite{jaderparkjobs}.
-  \item Primärschlüssel sind eindeutig und größer als 0, Namen und Bezeichnungen sind nicht leer.
+  \item Primärschlüssel sind eindeutig und größer als 0, Namen und Bezeichnungen sind nicht leer (außer dem optionalen Rufnamen eines Tieres).
   \item Das Ende einer Schicht liegt nach ihrem Beginn.
-  \item Fahrgeschäfte werden in der Regel jährlich geprüft \parencite{tuevnord2016risk}, feststehende Achterbahnen laut VDFU mindestens einmal pro Jahr durch eine unabhängige Stelle \parencite{dpa2022achterbahn}.
+  \item Für alle Fahrgeschäfte wird eine jährliche Prüfung angenommen \parencite{dpa2022achterbahn}, die nächste Prüfung ist zwölf Monate nach der letzten fällig.
   \item Der Tierbestand wird in einem stets aktuellen Register geführt \parencite{bnatschg42}.
   \item Die Arbeitszeit wird erfasst \parencite{bag2022zeit}, bei Minijobs und in der Gastronomie mit Beginn, Ende und Dauer \parencite{milog17, schwarzarbg2a}.
   \item Die Anzahl der Personen auf einem Ticket ist mindestens so groß wie die Mindestpersonenzahl der Ticketart.
+  \item Ein an der Kasse gekauftes Ticket hat genau einen Verkäufer, ein Online-Ticket keinen.
+  \item Eine Saisonkarte gehört genau einem Besucher und gilt für eine Person, andere Tickets gehören keinem Besucher.
   \item Eine Bestellung hat genau dann ein Lieferdatum, wenn sie geliefert wurde.
-  \item Die nächste Prüfung eines Fahrgeschäfts ist zwölf Monate nach der letzten Prüfung fällig.
+  \item Tiere einer Art, die ein Wasserbecken braucht, leben nur in Gehegen mit Wasserbecken.
 \end{itemize}
 
+\newpage
 \subsection*{Abgrenzungen und Vereinfachungen}
-Um den Umfang des UoD zu begrenzen, gelten folgende Vereinfachungen:
+Um den Umfang des UoD zu begrenzen, werden folgende Vereinfachungen getroffen:
 \begin{itemize}[itemsep=1pt,parsep=0pt,topsep=2pt]
-  \item Die Besetzung einer Anlage wird je Tag betrachtet. Ob die eingeteilten Mitarbeiter gleichzeitig anwesend sind, wird nicht geprüft.
-  \item Schichten finden nur an Anlagen statt. Tätigkeiten ohne Anlagenbezug (z.\,B. an der Kasse oder in der Verwaltung) werden nicht über Schichten abgebildet. Die Arbeitszeit dieser Mitarbeiter wird außerhalb der Datenbank erfasst.
-  \item Abwesenheiten wie Urlaub, Krankheit oder unbezahlte Freistellung sowie Austritte von Mitarbeitern werden nicht abgebildet.
+  \item Die Besetzung einer Anlage wird immer für den ganzen Tag, nicht für überschneidende Schichtzeiten, betrachtet.
+  \item Das Schichtsystem gilt nur an Anlagen, andere Arbeitszeiten werden außerhalb der Datenbank erfasst.
+  \item Verkäufe in der Gastronomie und Flex-Tickets werden nicht abgebildet.
+  \item Das Ausscheiden von Mitarbeitern wird nicht abgebildet.
 \end{itemize}
 
 \subsection*{Übersicht der Entitätstypen}
@@ -77,7 +79,7 @@ Um den Umfang des UoD zu begrenzen, gelten folgende Vereinfachungen:
   \midrule
   \endhead
   1  & \entity{Themenwelt}    & Thematisch gestalteter Parkbereich mit einer oder mehreren Anlagen. \\
-  2  & \entity{Anlage}        & Oberbegriff für Gehege, Fahrgeschäft, Gastronomie; in einer Themenwelt. \\
+  2  & \entity{Anlage}        & Oberbegriff für Gehege, Fahrgeschäft, Gastronomie. \\
   3  & \entity{Gehege}        & Spezialisierung: Tieranlage mit Fläche, Innenbereich, Wasserbecken. \\
   4  & \entity{Fahrgeschäft}  & Spezialisierung: Attraktion mit Mindestgröße, Platzzahl, Prüfung. \\
   5  & \entity{Gastronomie}   & Spezialisierung: Restaurant oder Imbiss mit Art, Plätzen, Öffnung. \\

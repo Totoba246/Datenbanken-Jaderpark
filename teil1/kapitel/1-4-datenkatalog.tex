@@ -15,7 +15,7 @@
 %  - Bestellung: anlage_id (FK, Pflicht)
 %  - Bestellung: lieferant (Textattribut, keine eigene Entität)
 %  - Bestellung-Artikel (n:m, enthält): Menge, Stückpreis als Beziehungsattribute
-Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK für Primary Key:% Fremdschlüssel nicht aufgeführt -> ergeben sich aus den Beziehungen (ERM, 1.6)
+Der Datenkatalog zeigt alle in der Datenbank vorhandenen Daten. Fremdschlüssel sind nicht aufgeführt, sie ergeben sich aus den Beziehungen im ERM (Kapitel~\ref{sec:erm}).% Fremdschlüssel nicht aufgeführt -> ergeben sich aus den Beziehungen (ERM, 1.6)
 % mindestflaeche = pro Tier (für A8: Summe über Tiere im Gehege <= gehege_flaeche)
 {\footnotesize\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.15}
 \begin{xltabular}{\textwidth}{|r|l|>{\raggedright\arraybackslash}X|l|>{\raggedright\arraybackslash}p{3.6cm}|}
@@ -41,10 +41,10 @@ Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK fü
   11 & \attr{gehege\_innenbereich} & Gehege hat einen Innenbereich & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
   12 & \attr{gehege\_wasserbecken} & Gehege hat ein Wasserbecken & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
   \multicolumn{5}{|l|}{\entity{Fahrgeschäft}} \\* \hline
-  13 & \attr{mindestgroesse} & Mindestgröße in cm (leer = keine) & INTEGER & 75 -- 140, optional \\ \hline
+  13 & \attr{mindestgroesse} & Mindestgröße ohne Begleitperson in cm (leer = keine) & INTEGER & 90 -- 140, optional \\ \hline
   14 & \attr{mindestalter} & Mindestalter in Jahren (leer = keines) & INTEGER & 0 -- 18, optional \\ \hline
   15 & \attr{plaetze\_pro\_fahrt} & Plätze pro Fahrt & INTEGER & $> 0$, nicht null \\ \hline
-  16 & \attr{noetige\_mitarbeiter} & Nötiges Personal & INTEGER & $\geq 1$, nicht null \\ \hline
+  16 & \attr{noetige\_mitarbeiter} & Nötiges Personal & INTEGER & $\geq 0$, nicht null \\ \hline
   17 & \attr{letzte\_pruefung} & Letzte Sicherheitsprüfung & DATE & $\leq$ heute, nicht null \\ \hline
   \multicolumn{5}{|l|}{\entity{Gastronomie}} \\* \hline
   18 & \attr{gastro\_art} & Art & VARCHAR(15) & \{Imbiss, Restaurant, Kiosk\}, nicht null \\ \hline
@@ -58,14 +58,14 @@ Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK fü
   25 & \attr{ernaehrungsweise} & Ernährungstyp & VARCHAR(15) & \{Pflanzenfresser, Fleischfresser, Allesfresser\}, nicht null \\ \hline
   26 & \attr{mindestflaeche} & Mindestfläche pro Tier in m\textsuperscript{2} & NUMERIC(7,2) & $> 0$, nicht null \\ \hline
   27 & \attr{braucht\_wasserbecken} & Art benötigt ein Wasserbecken & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
-  28 & \attr{gefaehrdet\_stufe} & Gefährdungsstatus nach IUCN & VARCHAR(2) & \{LC, NT, VU, EN, CR, EW, EX\}, nicht null \\ \hline
-  29 & \attr{im\_schutzprogramm} & In Erhaltungszuchtprogramm (z.\,B. EEP) & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
+  28 & \attr{gefaehrdet\_stufe} & Gefährdungsstatus nach IUCN & VARCHAR(2) & \{NE, DD, LC, NT, VU, EN, CR, EW\}, nicht null \\ \hline
+  29 & \attr{im\_schutzprogramm} & In Erhaltungszuchtprogramm & BOOLEAN & \{ja, nein\}, nicht null \\ \hline
   \multicolumn{5}{|l|}{\entity{Tier}} \\* \hline
   30 & \attr{tier\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
   31 & \attr{tier\_name} & Rufname & VARCHAR(30) & optional \\ \hline
   32 & \attr{tier\_geschlecht} & Geschlecht des Tieres (u = unbekannt) & CHAR(1) & \{m, w, u\}, nicht null \\ \hline
   33 & \attr{tier\_geburtsdatum} & Geburtsdatum (falls bekannt) & DATE & $\leq$ heute, optional \\ \hline
-  34 & \attr{ankunftsdatum} & Datum der Ankunft im Park & DATE & $\geq$ tier\_geburtsdatum, nicht null \\ \hline
+  34 & \attr{ankunftsdatum} & Datum der Ankunft im Park (bei Geburt im Park = Geburtsdatum) & DATE & $\geq$ tier\_geburtsdatum, nicht null \\ \hline
   35 & \attr{abgangsdatum} & Abgang (Tod, Abgabe), leer = im Park & DATE & $\geq$ ankunftsdatum, optional \\ \hline
   \multicolumn{5}{|l|}{\entity{Besucher}} \\* \hline
   36 & \attr{besucher\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
@@ -81,10 +81,10 @@ Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK fü
   45 & \attr{ticketart\_preis} & Aktueller Preis pro Person in \texteuro{} & NUMERIC(6,2) & $\geq 0$, nicht null \\ \hline
   46 & \attr{gueltigkeit} & Gültigkeitsdauer & VARCHAR(6) & \{Tag, Saison\}, nicht null \\ \hline
   47 & \attr{min\_personen} & Mindestanzahl Personen & INTEGER & $\geq 1$, nicht null \\ \hline
-  48 & \attr{nachweis\_art} & Beim Einlass nötiger Nachweis (leer = keiner) & VARCHAR(40) & z.\,B. Schwerbehindertenausweis, optional \\ \hline
+  48 & \attr{nachweis\_art} & Beim Einlass nötiger Nachweis & VARCHAR(40) & z.\,B. Schwerbehindertenausweis, optional \\ \hline
   \multicolumn{5}{|l|}{\entity{Ticket}} \\* \hline
   49 & \attr{ticket\_id} & Eindeutige Ticketnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
-  50 & \attr{kaufart} & Verkaufskanal (online ohne Verkäufer) & VARCHAR(6) & \{Online, Kasse\}, nicht null \\ \hline
+  50 & \attr{kaufart} & Verkaufskanal & VARCHAR(6) & \{Online, Kasse\}, nicht null \\ \hline
   51 & \attr{kaufdatum} & Datum des Kaufs & DATE & $\leq$ heute, nicht null \\ \hline
   52 & \attr{gueltig\_ab} & Erster gültiger Tag & DATE & $\geq$ kaufdatum, nicht null \\ \hline
   53 & \attr{gueltig\_bis} & Letzter gültiger Tag & DATE & $\geq$ gueltig\_ab, nicht null \\ \hline
@@ -103,7 +103,7 @@ Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK fü
   65 & \attr{mitarbeiter\_telefon} & Telefonnummer & VARCHAR(20) & optional \\ \hline
   66 & \attr{mitarbeiter\_foto\_pfad} & Foto für den Dienstausweis (Pfad) & VARCHAR(255) & optional \\ \hline
   67 & \attr{rolle} & Tätigkeitsbereich & VARCHAR(15) & \{Tierpflege, Fahrgeschäft, Gastronomie, Technik, Kasse, Verwaltung\}, nicht null \\ \hline
-  68 & \attr{stundenlohn} & Bruttostundenlohn in \texteuro{} & NUMERIC(5,2) & $\geq$ gesetzl. Mindestlohn, nicht null \\ \hline
+  68 & \attr{stundenlohn} & Bruttostundenlohn in \texteuro{} & NUMERIC(5,2) & $\geq 13{,}90$ (Mindestlohn 2026), nicht null \\ \hline
   69 & \attr{eintrittsdatum} & Datum des Arbeitsbeginns & DATE & $\geq$ 18. Geburtstag, stets der 1. eines Monats, nicht null \\ \hline
   70 & \attr{ueberstunden\_zuschlag} & Überstundenzuschlag in \% & NUMERIC(5,2) & $\geq 0$, nicht null \\ \hline
   71 & \attr{stundenzahl\_woche} & Wochenarbeitszeit laut Vertrag (h) & NUMERIC(4,1) & $0 < x \leq 48$, nicht null \\ \hline
@@ -111,21 +111,21 @@ Der Datenkatalog zeigt alle in der Datenbank vorhanden Daten. Dabei steht PK fü
   72 & \attr{schicht\_id} & Eindeutige Nummer & INTEGER & PK, $> 0$, nicht null \\ \hline
   73 & \attr{schicht\_datum} & Tag & DATE & nicht null \\ \hline
   74 & \attr{schicht\_start} & Geplanter Beginn & TIME & nicht null \\ \hline
-  75 & \attr{schicht\_ende} & Geplantes Ende (nicht über Mitternacht) & TIME & $>$ schicht\_start, nicht null \\ \hline
-  76 & \attr{mehrarbeit\_min} & Mehrarbeit über das geplante Ende hinaus in Minuten & INTEGER & $\geq 0$, nicht null (Standard 0) \\ \hline
+  75 & \attr{schicht\_ende} & Geplantes Ende & TIME & $>$ schicht\_start, nicht null \\ \hline
+  76 & \attr{mehrarbeit\_min} & Mehrarbeit über das geplante Ende hinaus in Minuten & INTEGER & $\geq 0$, nicht null \\ \hline
   \multicolumn{5}{|l|}{\entity{Artikel}} \\* \hline
   77 & \attr{artikel\_id} & Eindeutige Artikelnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
   78 & \attr{artikel\_name} & Bezeichnung & VARCHAR(60) & eindeutig, nicht null \\ \hline
-  79 & \attr{artikel\_kategorie} & Kategorie & VARCHAR(15) & \{Futter, Einstreu, Reinigung, Sonstiges\}, nicht null \\ \hline
+  79 & \attr{artikel\_kategorie} & Kategorie & VARCHAR(15) & \{Futter, Einstreu, Reinigung, Material, Ersatzteile, Lebensmittel, Sonstiges\}, nicht null \\ \hline
   80 & \attr{artikel\_einheit} & Mengeneinheit & VARCHAR(6) & \{kg, Stück, Ballen, Liter\}, nicht null \\ \hline
   81 & \attr{artikel\_preis} & Listenpreis pro Einheit in \texteuro{} & NUMERIC(7,2) & $\geq 0$, nicht null \\ \hline
   \multicolumn{5}{|l|}{\entity{Bestellung}} \\* \hline
   82 & \attr{bestellung\_id} & Eindeutige Bestellnummer & INTEGER & PK, $> 0$, nicht null \\ \hline
   83 & \attr{lieferant} & Name des Lieferanten & VARCHAR(60) & nicht null \\ \hline
-  84 & \attr{datum\_aufgeben} & Datum & DATE & $\leq$ heute, nicht null \\ \hline
+  84 & \attr{datum\_aufgeben} & Bestelldatum & DATE & $\leq$ heute, nicht null \\ \hline
   85 & \attr{datum\_lieferung} & Lieferdatum (leer = nicht geliefert) & DATE & $\geq$ datum\_aufgeben, optional \\ \hline
   86 & \attr{bestellung\_status} & Bearbeitungsstand & VARCHAR(10) & \{offen, geliefert, storniert\}, nicht null \\ \hline
-  \multicolumn{5}{|l|}{\entity{enthält} (Beziehung Bestellung -- Artikel)} \\* \hline
+  \multicolumn{5}{|l|}{\entity{Best\_Art} (Beziehung Bestellung -- Artikel)} \\* \hline
   87 & \attr{bestellmenge} & Bestellte Menge in der Artikeleinheit & NUMERIC(7,2) & $> 0$, nicht null \\ \hline
   88 & \attr{stueckpreis} & Preis pro Einheit bei Bestellung in \texteuro{} & NUMERIC(7,2) & $\geq 0$, nicht null \\ \hline
 \end{xltabular}}

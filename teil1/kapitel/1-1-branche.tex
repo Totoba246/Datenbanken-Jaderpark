@@ -11,22 +11,22 @@
 % Wesentliche Punkte wie spezielle Anforderungen, Produkte, Probleme,
 % Wettbewerb etc.
 
-Die Freizeitpark- und Zoobranche umfasst in Deutschland zwei Segmente: Freizeitparks und Zoos. Da der Jaderpark beides vereint, werden sie hier gemeinsam betrachtet.
-Der Verband Deutscher Freizeitparks und Freizeitunternehmen (VDFU) vertritt Freizeit- und Themenparks, rechnet aber auch Zoos und gemischte Betriebe zu seinem Zuständigkeitsbereich \parencite[6]{vdfu2025}.
-In der Zoobranche sind der Verband der Zoologischen Gärten (VdZ) und die Deutsche Tierpark-Gesellschaft (DTG) maßgebliche Organisationen \parencite{lobbyvdz, lobbydtg}. Insgesamt gibt es in Deutschland knapp 1000 öffentliche Tierhaltungen,
+Da der Jaderpark Freizeitpark und Zoo vereint, werden hier beide Branchen gemeinsam betrachtet.
+Der Verband Deutscher Freizeitparks und Freizeitunternehmen (VDFU) vertritt neben Freizeit- und Themenparks auch Zoos, Erlebniswelten und Indoorangebote \parencite[6]{vdfu2025}.
+In der Zoobranche sind der Verband der Zoologischen Gärten (VdZ) und die Deutsche Tierpark-Gesellschaft (DTG) maßgebliche Organisationen \parencite{lobbyvdz, lobbydtg}. Insgesamt gibt es in Deutschland knapp 1.000 öffentliche Tierhaltungen,
 von denen allerdings nur 6\,\% Mitglied im VdZ sind \parencite{sommer2021}.
 
 \subsection*{Marktumfeld}
 
-Der VDFU vertritt über 140 Einrichtungen, die jährlich 78 Millionen Gäste empfangen. Dort arbeiten ca.\ 60.000 Menschen direkt,
-und es wird ein Umsatz von ungefähr 3 Milliarden Euro erwirtschaftet \parencite[8--16]{vdfu2025}. Dazu kommen die Zoos des VdZ mit rund 41 Millionen Besuchen \parencite{eap2026vdz}.
+Der VDFU vertritt über 140 Einrichtungen in Deutschland, Österreich und der Schweiz, die 2025 rund 78 Millionen Gäste empfingen. Dort arbeiten ca.\ 60.000 Menschen direkt,
+und es wird ein Umsatz von ungefähr 3 Milliarden Euro im Jahr erwirtschaftet \parencite[8--16]{vdfu2025}. Die Zoos des VdZ zählten 2025 rund 41 Millionen Besuche (inkl. Mitglieder im Ausland) \parencite{eap2026vdz}. Einige große Zoos wie der Zoo Berlin sind allerdings in beiden Verbänden Mitglied \parencite[8]{vdfu2025}.
 
-Von den VDFU-Einrichtungen werden 56\,\% als Familienunternehmen geführt \parencite[10]{vdfu2025}, denen internationale Unternehmensgruppen
-wie Parques Reunidos oder Merlin gegenüberstehen \parencite{welp2025}. Zoos sind entweder städtisch geführt bzw.\ subventioniert oder in Privatbesitz \parencite{lassiwe2021}.
+Von den VDFU-Einrichtungen werden 56\,\% privat bzw.\ als Familienbetrieb geführt \parencite[10]{vdfu2025}, daneben gibt es Parks internationaler Unternehmensgruppen
+wie Parques Reunidos oder Merlin \parencite{welp2025}. Zoos sind teils kommunal getragen bzw.\ bezuschusst, teils in Privatbesitz \parencite{lassiwe2021}.
 Der Jaderpark gehört zu den Familienunternehmen \parencite{raddatz2026}.
 
 Die Zoobesucher konzentrieren sich in Deutschland stark auf die Standorte in großen Städten wie Berlin, München oder Stuttgart (Abbildung~\ref{fig:zoo-besucher}).
-Regionale Einrichtungen wie der Jaderpark mit ca.\ 16\,ha Fläche und ca.\ 650 Tieren \parencite{jaderparkstelle2025} tauchen in dieser Rangliste nicht auf.
+Der Jaderpark mit ca.\ 16\,ha Fläche und ca.\ 650 Tieren \parencite{jaderparkstelle2025} ist kein Mitglied im VdZ \parencite{vdzzoos} und taucht in dieser Rangliste daher nicht auf.
 
 \begin{figure}[H]
   \centering
@@ -37,7 +37,7 @@ Regionale Einrichtungen wie der Jaderpark mit ca.\ 16\,ha Fläche und ca.\ 650 T
       height=4.8cm,
       xmin=0, xmax=4.2,
       xlabel={Besucher 2024 in Millionen},
-      symbolic y coords={Hannover,Hamburg,Karlsruhe,Nürnberg,Köln,Tierpark Berlin,Leipzig,Stuttgart,München,Zoo Berlin},
+      symbolic y coords={Köln,Tierpark Berlin,Leipzig,Stuttgart,München,Zoo Berlin},
       ytick=data,
       y tick label style={font=\small},
       nodes near coords,
@@ -50,30 +50,29 @@ Regionale Einrichtungen wie der Jaderpark mit ca.\ 16\,ha Fläche und ca.\ 650 T
       axis y line*=left,
     ]
       \addplot[fill=blue!45!black!60, draw=none] coordinates {
-        (1.027,Hannover) (1.071,Hamburg) (1.104,Karlsruhe) (1.136,Nürnberg)
         (1.211,Köln) (1.606,Tierpark Berlin) (1.705,Leipzig)
         (1.824,Stuttgart) (1.897,München) (3.636,Zoo Berlin)
       };
     \end{axis}
   \end{tikzpicture}
-  \caption{Die zehn besucherstärksten Zoos in Deutschland 2024 (Zahlen nach VdZ, Zoo Berlin inkl. Aquarium, Hamburg inkl. Tropenaquarium) \parencite{vdzkarlsruhe2025}}
+  \caption{Besucherstärkste Zoos in Deutschland, 2024 \parencite{vdzkarlsruhe2025}}
   \label{fig:zoo-besucher}
 \end{figure}
 
-Tier- und Freizeitparks sind stark von äußeren Faktoren abhängig, vor allem vom Wetter: Für 68\,\% der Betriebe ist es die größte Herausforderung \parencite[20]{vdfu2025}.
-Im August 2026 rechnete der VDFU wegen Hitzewelle und steigender Kosten mit einem zweistelligen Minus, wobei Parks im Norden oft besser abschnitten \parencite{moin2026}.
-Auch die Corona-Pandemie zeigte das: Bei großen Zoos waren die Besucherzahlen 2023 weitgehend wieder auf Vor-Corona-Niveau \parencite{epd2024zoos}.
+Tier- und Freizeitparks sind stark von äußeren Faktoren abhängig, vor allem vom Wetter. Für 68\,\% der Betriebe war es 2025 die größte Herausforderung \parencite[20]{vdfu2025}.
+Im August 2026 rechnete der VDFU wegen einer Hitzewelle und steigender Kosten mit einem zweistelligen Minus, wobei einige Parks im Norden besser abschnitten \parencite{moin2026}.
+Auch die Corona-Pandemie zeigte das: Viele große Zoos erreichten erst 2022 oder 2023 wieder ihre Besucherzahlen von vor Corona \parencite{epd2024zoos}.
 
 \subsection*{Produkte und Anforderungen}
 
-Ein Tier- und Freizeitpark bietet in erster Linie Eintrittskarten an \parencite{huber2026}. Dazu gehören Saison- und Gruppenkarten sowie Sondertarife, z.\,B. für Schulklassen (am Beispiel des Jaderparks \parencite{jaderparkpreise, jaderparkgruppen}). Die Preise steigen deutlich: Der Median der regulären Erwachsenen-Tageskarten von 19 Parks stieg von 2016 bis 2026 um rund 62\,\%, die Inflation lag von 2016 bis 2025 bei rund 28\,\% \parencite{huber2026}.
-Rechtlich sind vor allem eine Genehmigung und ein stets aktuelles Tierbestandsregister nötig \parencite{bnatschg42}. Fahrgeschäfte werden regelmäßig geprüft, in der Regel jährlich \parencite{tuevnord2016risk}. Für feststehende Achterbahnen ist laut VDFU eine Prüfung durch eine unabhängige Stelle mindestens einmal pro Jahr Pflicht \parencite{dpa2022achterbahn}. Die Norm DIN EN 13814 gilt auch für Fahrgeschäfte in Freizeitparks \parencite{tuevnord2016}.
+Ein Tier- und Freizeitpark bietet in erster Linie Eintrittskarten an, darunter Saison- und Gruppenkarten sowie Sondertarife, z.\,B. für Schulklassen \parencite{jaderparkpreise}. Die Preise sind dabei in den letzten zehn Jahren deutlich gestiegen: Der Median der regulären Erwachsenen-Tageskarten von 19 Parks stieg von 2016 bis 2026 um rund 62\,\%, die Inflation lag von 2016 bis 2025 hingegen nur bei rund 28\,\% \parencite{huber2026}.
+Rechtlich sind vor allem eine Genehmigung und ein stets aktuelles Tierbestandsregister nötig \parencite{bnatschg42}. Fahrgeschäfte werden regelmäßig geprüft, feststehende Achterbahnen laut VDFU verpflichtend mindestens einmal pro Jahr durch eine unabhängige Stelle \parencite{dpa2022achterbahn}. Außerdem gilt für Fahrgeschäfte in Freizeitparks die Sicherheitsnorm DIN EN 13814 \parencite{tuevnord2016}.
 
 \subsection*{Probleme und Wettbewerb}
 
-In der betrachteten Branche sind Energie und Personal die größten Kosten \parencite{mendelin2026}. Fast 80\,\% der befragten Einrichtungen in Europa sahen sich gezwungen, ihre Ticketpreise 2024 zu erhöhen, um die Qualität zu halten \parencite[82]{vdfu2023}.
-Über 50\,\% der Parks sehen im Personal eine der größten Herausforderungen der kommenden Saison, wobei 34\,\% der Saisonkräfte aus dem Ausland angestellt werden \parencite[16]{vdfu2025}.
-Zudem ist der Wettbewerbsdruck hoch. So eröffnen in Polen oder Tschechien Parks nahe der Grenze, auch mit deutschem Personal. Der VDFU nennt als Grund den vollen Mehrwertsteuersatz in Deutschland \parencite{mendelin2026}.
-Auch das \enquote{digitale Kinderzimmer} mit Spielkonsolen ist Konkurrenz \parencite{mendelin2026}.
-Digitalisierung ist ein möglicher Ausweg: 41\,\% der befragten Einrichtungen nutzen bereits Künstliche Intelligenz (KI), bisher vor allem im Marketing \parencite[82--83]{vdfu2023}.
-Der Betrieb eines Tier- und Freizeitparks erzeugt viele Daten für Parkplanung, Mitarbeiterverwaltung, Ticketverkauf usw., die mithilfe einer Datenbank verwaltet werden müssen.
+In der betrachteten Branche werden die größten Kosten durch Energie und Personal verursacht \parencite{mendelin2026}. Fast 80\,\% der befragten europäischen Einrichtungen sahen sich laut einer Umfrage gezwungen, ihre Ticketpreise 2024 zu erhöhen, um die Qualität zu halten \parencite[82]{vdfu2023}.
+Über 50\,\% der Parks sehen im Personal eine der größten Herausforderungen der kommenden Saison. 34\,\% der Saisonkräfte stammen aus dem Ausland \parencite[16]{vdfu2025}.
+Zudem ist der Wettbewerbsdruck hoch. So eröffnen in Polen oder Tschechien Parks nahe der Grenze, auch mit deutschem Personal. Gleichzeitig kritisiert der VDFU, dass Freizeitparks in Deutschland den vollen Mehrwertsteuersatz zahlen \parencite{mendelin2026}.
+Auch das \enquote{digitale Kinderzimmer} mit Spielkonsolen konkurriert mit den Parks \parencite{mendelin2026}.
+Eine Chance bietet die Digitalisierung: 41\,\% der befragten Einrichtungen nutzten bereits Künstliche Intelligenz (KI), vor allem im Marketing \parencite[82--83]{vdfu2023}.
+Im Allgemeinen erzeugt der Betrieb eines Tier- und Freizeitparks viele Daten für Parkplanung, Mitarbeiterverwaltung, Ticketverkauf usw., die in Datenbanken verwaltet werden müssen.
