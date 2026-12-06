@@ -68,7 +68,7 @@ INSERT INTO besucher (besucher_id, besucher_vorname, besucher_nachname, besucher
   (1, 'Anna', 'Meyer', 'anna.meyer@example.de', '+49 4454 123456', '1990-07-14', 'fotos/b1.jpg'),
   (2, 'Lukas', 'Schmidt', 'lukas.schmidt@example.de', NULL, '1985-02-03', 'fotos/b2.jpg'),
   (3, 'Fenja', 'Harms', 'fenja.harms@example.de', '+49 441 987654', '2012-09-30', 'fotos/b3.jpg'),
-  (4, 'Luke', 'Castellan', 'tim.broetje@example.de', NULL, '1978-11-21', 'fotos/b4.jpg'),
+  (4, 'Luke', 'Castellan', 'luke.castellan@example.de', NULL, '1978-11-21', 'fotos/b4.jpg'),
   (5, 'Marie', 'Lüken', 'marie.lueken@example.de', '+49 4451 55555', '2001-04-08', 'fotos/b5.jpg');
 
 INSERT INTO ticketart (ticketart_id, ticketart_titel, ticketart_preis, gueltigkeit, min_personen, nachweis_art) VALUES
@@ -104,7 +104,7 @@ INSERT INTO schicht (schicht_id, schicht_datum, schicht_start, schicht_ende, meh
   (5, '2026-08-16', '10:00', '18:00', 60, 5, 301);
 
 INSERT INTO artikel (artikel_id, artikel_name, artikel_kategorie, artikel_einheit, artikel_preis) VALUES
-  (1, 'Hez', 'Futter', 'Ballen', 9.20),
+  (1, 'Heu', 'Futter', 'Ballen', 9.20),
   (2, 'Rindfleisch', 'Futter', 'kg', 6.80),
   (3, 'Insektenfutter', 'Futter', 'kg', 9.40),
   (4, 'Hobelspäne', 'Einstreu', 'Ballen', 7.50),

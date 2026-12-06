@@ -12,18 +12,18 @@
 % Verfahrensrichtlinien, Integritätsregeln.
 % Umfang: 12 bis 15 Entitätstypen!
 
-Der Jaderpark ist in verschiedene \entity{Themenwelten} aufgeteilt, z.\,B. \enquote{Grizzly Adventures}, \enquote{Löwenpalast} oder \enquote{Okavango-Delta} \parencite{jaderparkattraktionen}. Jede \entity{Anlage}, das ist entweder ein \entity{Gehege}, \entity{Fahrgeschäft} oder eine \entity{Gastronomie},
+Die Grundstruktur des Parks bilden die \entity{Themenwelten}, z.\,B. \enquote{Grizzly Adventures}, \enquote{Löwenpalast} oder \enquote{Okavango-Delta} \parencite{jaderparkattraktionen}. Jede \entity{Anlage}, das ist entweder ein \entity{Gehege}, \entity{Fahrgeschäft} oder eine \entity{Gastronomie},
 liegt in genau einer der Themenwelten, während diese mehrere Anlagen umfassen können. Der Park hält verschiedene \entity{Tierarten} mit beliebig vielen \entity{Tieren},
 die jeweils in genau einem Gehege unterkommen. Ein Gehege kann allerdings mehrere Tiere umfassen.
 Tickets für den Park werden in verschiedene \entity{Ticketarten} aufgeteilt, wobei jedem verkauften \entity{Ticket} genau eine Ticketart zugeordnet ist.
 Ein Ticket gehört höchstens einem \entity{Besucher}, da nur die Saisonkarte personengebunden ist \parencite{jaderparksaisonkarten}.
-Ein Ticket an der Kasse wird von genau einem Mitarbeiter verkauft, Online-Tickets haben keinen Verkäufer.
-Mehrere \entity{Mitarbeiter} können an mehreren Anlagen eingeteilt sein, was über die \entity{Schicht} mit Zeitraum und Anlage geregelt wird.
+Ein Ticket an der Kasse wird von genau einem \entity{Mitarbeiter} verkauft, Online-Tickets haben keinen Verkäufer.
+Mehrere Mitarbeiter können an mehreren Anlagen eingeteilt sein, was über die \entity{Schicht} mit Zeitraum und Anlage geregelt wird.
 Eine \entity{Bestellung} bezeichnet einen Einkauf des Parks (z.\,B. Futter oder Material) und trägt den Lieferanten als Attribut, um das UoD bewusst von der
 Komplexität von Lieferantendaten und -statistiken abzugrenzen. Eine Bestellung enthält mindestens einen, aber beliebig viele \entity{Artikel} mit jeweils Menge und Stückpreis, und Artikel können in beliebig vielen Bestellungen auftauchen.
 Eine Bestellung ist genau einer Anlage und genau einem Mitarbeiter zugeordnet.
 
-\subsection*{Geschäftsregeln}
+\subsection*{Geschäftsregeln und Verfahrensrichtlinien}
 \begin{itemize}[itemsep=1pt,parsep=0pt,topsep=2pt]
   \item Jede Anlage liegt in genau einer Themenwelt, jede Themenwelt hat mindestens eine Anlage.
   \item Ein Ticket gilt für den ganzen Park \parencite{jaderparkfaq}.
@@ -82,7 +82,7 @@ Um den Umfang des UoD zu begrenzen, werden folgende Vereinfachungen getroffen:
   2  & \entity{Anlage}        & Oberbegriff für Gehege, Fahrgeschäft, Gastronomie. \\
   3  & \entity{Gehege}        & Spezialisierung: Tieranlage mit Fläche, Innenbereich, Wasserbecken. \\
   4  & \entity{Fahrgeschäft}  & Spezialisierung: Attraktion mit Mindestgröße, Platzzahl, Prüfung. \\
-  5  & \entity{Gastronomie}   & Spezialisierung: Restaurant oder Imbiss mit Art, Plätzen, Öffnung. \\
+  5  & \entity{Gastronomie}   & Spezialisierung: Restaurant, Imbiss oder Kiosk mit Art, Plätzen, Öffnung. \\
   6  & \entity{Tierart}       & Art der Tiere mit Ernährung, Platz-/Wasserbedarf, Schutzstatus. \\
   7  & \entity{Tier}          & Einzelnes Tier einer Tierart, lebt in genau einem Gehege. \\
   8  & \entity{Besucher}      & Inhaber einer personengebundenen Saisonkarte, mit Kontaktdaten. \\
